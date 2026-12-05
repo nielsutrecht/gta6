@@ -10,6 +10,22 @@ summary:
   Safe code: "9283, from Yasmani"
   Status: "Done. Cash drawer and safe both ticked"
   Verdict: "Open, needs our own take"
+annotations:
+  - at: [292, 652]
+    kind: info
+    label: "Bank icon"
+    note: "Where the map places the bank icon, at the southwest corner."
+    status: verified
+  - at: [275, 434]
+    kind: info
+    label: "Grey block on the west wall"
+    note: "Seen on the map. Purpose unknown, possibly a side door."
+    status: verified
+  - at: [431, 193]
+    kind: info
+    label: "Toilet"
+    note: "Shown on the map in the small room at the far north end. The safe is reported to be in a back room near the toilets."
+    status: verified
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -42,6 +58,8 @@ Not to be confused with the large Fleeca vault branch elsewhere in Ocean Beach, 
 - Teller sits behind glass, with a Staff Only door to his left. **(reported)**
 - On Huevo St, between Thompson and Atlantic. **(reported)**
 - This is the second bank from the Credit Check mission. **(reported)**
+
+On the floor plan, the southwest corner of the lobby is drawn straight where the bank icon covered it, and the grey block on the west wall is left out.
 
 ## Payout
 

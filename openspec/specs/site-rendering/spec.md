@@ -1,0 +1,91 @@
+# site-rendering Specification
+
+## Purpose
+How the location notes in `locations/` become pages on the site: the content source, the frontmatter contract, the index and location pages, and the rule that screenshots are never tracked or published.
+
+## Requirements
+### Requirement: Location notes are the content source
+The site SHALL treat every markdown file at `locations/<category>/<slug>.md` as one location. The category and the slug SHALL be taken from the file path. Adding, renaming or removing a location SHALL require no change outside `locations/`.
+
+#### Scenario: A new note becomes a location
+- **WHEN** a valid note is added at `locations/banks/new-bank.md` and the site is built
+- **THEN** the site contains a page for it at `/gta6/banks/new-bank/` and the index lists it under "Banks"
+
+#### Scenario: A note in a new category folder
+- **WHEN** a valid note is added at `locations/pawn-shops/ernestos.md` and the site is built
+- **THEN** the index shows a "Pawn shops" section containing that location
+
+#### Scenario: Files that are not locations are ignored
+- **WHEN** `locations/` contains a markdown file directly in `locations/` or more than one folder deep
+- **THEN** the site does not create a page for it and the build succeeds
+
+### Requirement: Notes declare a title and a summary in frontmatter
+Each location note SHALL have frontmatter with a `title` (text) and a `summary` (an ordered mapping of label to text). The build SHALL fail, naming the file, when a note lacks either field or has a field of the wrong shape. Summary labels SHALL NOT be restricted to a fixed set.
+
+#### Scenario: Valid note
+- **WHEN** a note has a `title` and a `summary` with any number of label and text pairs
+- **THEN** the build succeeds and the note is rendered
+
+#### Scenario: Missing title
+- **WHEN** a note has no `title` in its frontmatter
+- **THEN** the build fails with an error that identifies the note
+
+#### Scenario: One-off summary label
+- **WHEN** a note's `summary` contains a label no other note uses, such as "Safe code"
+- **THEN** the build succeeds and the row is shown on that location's page
+
+### Requirement: Location page
+The site SHALL serve one page per location at `/<category>/<slug>/` under the base path. The page SHALL show, in this order: a link back to the index with the category label, the title as the page heading, the summary as a two-column table with rows in the order written in the frontmatter, and the rendered body of the note. The browser title SHALL contain the location title.
+
+#### Scenario: Viewing a location
+- **WHEN** a reader opens `/gta6/banks/lombank-peacock-bay/`
+- **THEN** the page shows the heading "Lombank, Peacock Bay", a summary table whose rows match the note's `summary` in the same order, and the note's sections below it
+
+#### Scenario: Body formatting is preserved
+- **WHEN** a note's body contains headings, lists, tables and bold text
+- **THEN** the page renders them as the corresponding HTML elements
+
+### Requirement: Index page
+The site SHALL serve an index at the base path that lists every location exactly once, grouped by category. Each entry SHALL be the location's title, linking to its page. Categories SHALL be ordered alphabetically, and locations alphabetically by title within a category. The category label SHALL be the folder name with hyphens replaced by spaces and the first letter capitalised.
+
+#### Scenario: Index lists all locations
+- **WHEN** a reader opens `/gta6/` with the five current notes
+- **THEN** the page shows the sections "Banks", "Jewelry stores" and "Payday loans", with three, one and one links respectively, each showing the location's title
+
+#### Scenario: Index links resolve
+- **WHEN** a reader follows any link on the index
+- **THEN** the corresponding location page loads
+
+### Requirement: The site works under the `/gta6` base path
+All pages, internal links and assets SHALL resolve when the site is served from `https://nielsutrecht.github.io/gta6/`.
+
+#### Scenario: Navigation under the base path
+- **WHEN** a reader navigates from the index to a location and back using the links on the pages
+- **THEN** every request stays under `/gta6/` and none returns a 404
+
+### Requirement: Readable on phone and desktop, in light and dark
+Pages SHALL be readable without horizontal scrolling of the page on a 375 px wide viewport and on desktop widths, and SHALL follow the reader's light or dark colour scheme preference.
+
+#### Scenario: Phone viewport
+- **WHEN** a location page is viewed at 375 px width
+- **THEN** the text and the summary table fit the viewport width
+
+#### Scenario: Dark preference
+- **WHEN** the reader's system is set to dark mode
+- **THEN** pages use a dark background with light text
+
+### Requirement: Screenshots are never tracked or published
+Files under any `locations/<category>/img/` folder SHALL be ignored by git, and the built site SHALL NOT contain them. Location notes SHALL NOT embed or link to them.
+
+#### Scenario: Screenshots stay untracked
+- **WHEN** screenshots exist in `locations/banks/img/` and `git status` is run
+- **THEN** they are not listed as untracked or staged files
+
+#### Scenario: Built site has no screenshots
+- **WHEN** the site is built
+- **THEN** the output contains no file from an `img/` folder under `locations/`
+
+#### Scenario: A note that embeds a screenshot
+- **WHEN** a note embeds an image from its `img/` folder and the site is built on CI
+- **THEN** the build fails
+

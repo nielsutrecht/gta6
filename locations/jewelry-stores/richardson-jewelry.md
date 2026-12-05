@@ -10,6 +10,22 @@ summary:
   Our take: "About $10,300: $1,400 in cash plus $8,900 from Yasmani for the jewelry"
   Status: "Done once, clean getaway"
   Verdict: "Worth it. Decent take, clean getaway"
+annotations:
+  - at: [85, 152]
+    kind: entrance
+    label: "Back door"
+    note: "West wall of the second back room. Our way in."
+    status: verified
+  - at: [1264, 222]
+    kind: entrance
+    label: "Showroom door"
+    note: "East wall of the showroom."
+    status: verified
+  - at: [600, 110]
+    kind: loot
+    label: "Safe"
+    note: "Northeast corner of the central back room. Position on the plan is approximate."
+    status: reported
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -40,6 +56,8 @@ The card value is the lowest so far, but the jewelry alone sold for a price in t
 - Middle section: central back room. **(verified)**
 - West section: second back room. Door on the west wall, the back door. **(verified)**
 - The sections connect through gaps on the south side of the dividing walls. **(verified on map)**
+
+On the floor plan, the north wall of the showroom is drawn straight where the cursor covered it.
 
 ## Surroundings
 

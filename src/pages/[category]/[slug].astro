@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import FloorPlan from '../../components/FloorPlan.astro';
 import { categoryLabel, getLocations, href } from '../../lib/locations';
 
 export async function getStaticPaths() {
@@ -34,6 +35,11 @@ const summary = Object.entries(location.entry.data.summary);
         }
       </tbody>
     </table>
+    <FloorPlan
+      id={location.entry.id}
+      title={location.title}
+      annotations={location.entry.data.annotations ?? []}
+    />
     <Content />
   </article>
 </Base>

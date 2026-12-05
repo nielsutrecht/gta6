@@ -1,0 +1,101 @@
+---
+// Floor plan of a location: the base plan at locations/<category>/<slug>.svg,
+// with the note's annotations drawn as numbered markers and listed below.
+// Renders nothing when the location has no plan.
+
+interface Annotation {
+  at: [number, number];
+  kind: 'entrance' | 'loot' | 'security' | 'info';
+  label: string;
+  note?: string;
+  status: 'verified' | 'reported';
+}
+
+interface Props {
+  /** Collection entry id, "<category>/<slug>". */
+  id: string;
+  title: string;
+  annotations: Annotation[];
+}
+
+const { id, title, annotations } = Astro.props;
+
+const plans = import.meta.glob<string>('/locations/*/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const source = plans[`/locations/${id}.svg`];
+const note = `locations/${id}.md`;
+
+if (!source && annotations.length) {
+  throw new Error(`${note} has annotations but there is no plan at locations/${id}.svg`);
+}
+
+let width = 0;
+let height = 0;
+let shapes = '';
+if (source) {
+  const viewBox = source.match(/<svg[^>]*\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!viewBox) throw new Error(`locations/${id}.svg has no viewBox starting at 0 0`);
+  width = Number(viewBox[1]);
+  height = Number(viewBox[2]);
+  // Keep only the shape groups; the title and description are for the file.
+  shapes = source
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/<(title|desc)>[\s\S]*?<\/\1>/g, '');
+
+  for (const { at, label } of annotations) {
+    const [x, y] = at;
+    if (x < 0 || y < 0 || x > width || y > height) {
+      throw new Error(
+        `${note}: annotation "${label}" at [${x}, ${y}] is outside the plan (${width} by ${height})`,
+      );
+    }
+  }
+}
+
+const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(2)}%`;
+const kindLabel = { entrance: 'Entrance', loot: 'Loot', security: 'Security', info: 'Info' };
+---
+
+{
+  source && (
+    <figure class="plan">
+      <div class="plan-frame" style={`--ratio: ${width} / ${height}`}>
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={`Floor plan of ${title}`}
+          set:html={shapes}
+        />
+        <span class="plan-north" title="North is up">
+          N
+        </span>
+        {annotations.map(({ at, kind }, index) => (
+          <span
+            class={`plan-marker kind-${kind}`}
+            style={`left: ${percent(at[0], width)}; top: ${percent(at[1], height)}`}
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+        ))}
+      </div>
+      {annotations.length > 0 && (
+        <ol class="plan-legend">
+          {annotations.map(({ kind, label, note, status }) => (
+            <li class={`kind-${kind}`}>
+              <strong>{label}</strong>
+              {note && <span>: {note}</span>}{' '}
+              <span class="meta">
+                {kindLabel[kind]} · <span class={`mark-${status}`}>{status}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </figure>
+  )
+}

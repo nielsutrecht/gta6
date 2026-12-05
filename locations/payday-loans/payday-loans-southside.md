@@ -10,6 +10,17 @@ summary:
   Our take: "About $6,500 after selling to Yasmani, safe included"
   Status: "Done once"
   Verdict: "Low value as a plain run, retry with Yasmani's tip"
+annotations:
+  - at: [421, 528]
+    kind: info
+    label: "Store icon"
+    note: "Where the map places the store icon, on the east wall near the southeast corner."
+    status: verified
+  - at: [350, 660]
+    kind: info
+    label: "Feature marker"
+    note: "Seen on the map at the south wall. Looks like an ATM marker, meaning unconfirmed."
+    status: verified
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -47,7 +58,7 @@ So this store is two separate trips: the side door for the safe, the front for e
 - Small marker at the south wall that matches the Features icon on the card. Looks like an ATM marker. **(verified on map, meaning unconfirmed)**
 - Across from the strip mall with Ernesto's Pawn and Mami's Grocery Market, next to a tattoo parlor. **(reported)**
 
-There is no clean map screenshot yet. The only one has the map card open, so the store icon overlaps the east wall.
+There is no clean map screenshot yet. The only one has the map card open, so the store icon overlaps the east wall. On the floor plan, the east wall is drawn straight through that spot.
 
 ## Payout
 

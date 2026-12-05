@@ -10,9 +10,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "trace": "node scripts/trace-floorplan.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

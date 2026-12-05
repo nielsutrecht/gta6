@@ -11,6 +11,22 @@ summary:
   Our take: "About $20,000 in total, counting Yasmani's payout for the marked bills"
   Status: "Done once"
   Verdict: "Worth it for a small bank"
+annotations:
+  - at: [881, 556]
+    kind: info
+    label: "Bank icon"
+    note: "Where the map places the bank icon, on the east wall."
+    status: verified
+  - at: [763, 697]
+    kind: info
+    label: "Feature marker, inside"
+    note: "Seen on the map at the south tip. Looks like an ATM marker, meaning unconfirmed."
+    status: verified
+  - at: [989, 404]
+    kind: info
+    label: "Feature marker, outside"
+    note: "Seen on the map on the east side. Looks like an ATM marker, meaning unconfirmed."
+    status: verified
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -52,6 +68,8 @@ Expect shooting: the guard in the front office opened fire in our run. **(verifi
 - Fleeca Peacock Bay is listed as close by, so the two could be done in one trip. **(reported)**
 
 The top edge of the lot is hidden behind the menu bar in our map screenshot. The interior rooms are all visible.
+
+On the floor plan, the east wall is drawn straight where the bank icon covered it, and the south wall where the feature marker covered it.
 
 ## Payout
 
