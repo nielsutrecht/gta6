@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { categoryLabel, getLocations, href } from '../lib/locations';
+
+const locations = await getLocations();
+const categories = [...new Set(locations.map((l) => l.category))];
+---
+
+<Base>
+  <h1>Locations</h1>
+  {
+    categories.map((category) => (
+      <section>
+        <h2>{categoryLabel(category)}</h2>
+        <ul class="loc-list">
+          {locations
+            .filter((l) => l.category === category)
+            .map((l) => (
+              <li>
+                <a href={href(`/${l.category}/${l.slug}/`)}>{l.title}</a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

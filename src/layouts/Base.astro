@@ -1,0 +1,139 @@
+---
+import { href } from '../lib/locations';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const siteName = 'GTA 6 heist notes';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${siteName}` : siteName}</title>
+  </head>
+  <body>
+    <header>
+      <a href={href('/')}>{siteName}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --fg: #1d1c1a;
+    --muted: #6b6860;
+    --line: #dedbd2;
+    --accent: #b0336b;
+    --ok: #2f7d4f;
+    --warn: #a86a12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a;
+      --fg: #e9e6df;
+      --muted: #9a968c;
+      --line: #35333a;
+      --accent: #f28ab5;
+      --ok: #7fce9d;
+      --warn: #e5b565;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    overflow-wrap: break-word;
+  }
+  header,
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+  }
+  header a {
+    color: var(--fg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  main {
+    padding-bottom: 4rem;
+  }
+  a {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0.5rem 0 1rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.25rem 0 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  code {
+    font-size: 0.85em;
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.4rem 0.75rem 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .summary th {
+    width: 9.5rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .mark {
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  .mark-verified {
+    color: var(--ok);
+  }
+  .mark-reported {
+    color: var(--warn);
+  }
+  .crumb {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 1rem 0 0;
+  }
+  .loc-list {
+    list-style: none;
+    padding: 0;
+  }
+  .loc-list li {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>

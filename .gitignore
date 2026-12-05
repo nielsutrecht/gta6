@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.claude/settings.local.json
+
+# Screenshots are capture input only and are never committed.
+locations/**/img/
