@@ -38,7 +38,7 @@
 ## 7. Deployment
 
 - [x] 7.1 Add `.github/workflows/deploy.yml`: triggers on push to `main` and `workflow_dispatch`; `build` job with `actions/checkout` and `withastro/action@v6` on Node 24; `deploy` job with `actions/deploy-pages@v5`; permissions and concurrency as in the design
-- [ ] 7.2 Set the Pages source of `nielsutrecht/gta6` to GitHub Actions with `gh api`
-- [ ] 7.3 Make the first commit (notes, site, workflow, `.claude/`, `openspec/`) and push `main` to `origin`
-- [ ] 7.4 Watch the workflow run to success; if Pages was not yet enabled when it ran, enable it and re-run
-- [ ] 7.5 Open `https://nielsutrecht.github.io/gta6/` and check the index and at least one location page live
+- [x] 7.2 Set the Pages source of `nielsutrecht/gta6` to GitHub Actions with `gh api`
+- [x] 7.3 Make the first commit (notes, site, workflow, `.claude/`, `openspec/`) and push `main` to `origin`
+- [x] 7.4 Watch the workflow run to success; if Pages was not yet enabled when it ran, enable it and re-run
+- [x] 7.5 Open `https://nielsutrecht.github.io/gta6/` and check the index and at least one location page live
