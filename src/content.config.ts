@@ -4,24 +4,35 @@ import { z } from 'astro/zod';
 
 // Notes live in /locations/<category>/<slug>.md, exactly one folder deep.
 // The entry id is "<category>/<slug>", so neither is repeated in frontmatter.
+// A point on the floor plan (locations/<category>/<slug>.svg), in plan coordinates.
+const point = {
+  at: z.tuple([z.number(), z.number()]),
+  label: z.string().min(1),
+  note: z.string().optional(),
+};
+const status = z.enum(['verified', 'reported']);
+const annotation = z.discriminatedUnion('kind', [
+  // A door, outer or inner, and how it opens.
+  z
+    .object({
+      ...point,
+      kind: z.literal('door'),
+      access: z.enum(['open', 'snapgun', 'charge', 'unknown']),
+      status,
+    })
+    .strict(),
+  // Something on the map that may be a door. Unconfirmed by definition.
+  z.object({ ...point, kind: z.literal('candidate') }).strict(),
+  z.object({ ...point, kind: z.enum(['atm', 'loot', 'security', 'info']), status }).strict(),
+]);
+
 const locations = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './locations' }),
   schema: z.object({
     title: z.string().min(1),
     // Ordered label -> text pairs, rendered as the summary table.
     summary: z.record(z.string(), z.coerce.string()),
-    // Points on the floor plan (locations/<category>/<slug>.svg), in plan coordinates.
-    annotations: z
-      .array(
-        z.object({
-          at: z.tuple([z.number(), z.number()]),
-          kind: z.enum(['entrance', 'loot', 'security', 'info']),
-          label: z.string().min(1),
-          note: z.string().optional(),
-          status: z.enum(['verified', 'reported']),
-        }),
-      )
-      .optional(),
+    annotations: z.array(annotation).optional(),
   }),
 });
 

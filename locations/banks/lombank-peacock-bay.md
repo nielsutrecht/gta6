@@ -12,21 +12,15 @@ summary:
   Status: "Done once"
   Verdict: "Worth it for a small bank"
 annotations:
-  - at: [881, 556]
-    kind: info
-    label: "Bank icon"
-    note: "Where the map places the bank icon, on the east wall."
+  - at: [767, 699]
+    kind: atm
+    label: "ATM"
+    note: "Inside, at the south tip."
     status: verified
-  - at: [763, 697]
-    kind: info
-    label: "Feature marker, inside"
-    note: "Seen on the map at the south tip. Looks like an ATM marker, meaning unconfirmed."
-    status: verified
-  - at: [989, 404]
-    kind: info
-    label: "Feature marker, outside"
-    note: "Seen on the map on the east side. Looks like an ATM marker, meaning unconfirmed."
-    status: verified
+  - at: [378, 83]
+    kind: candidate
+    label: "Possible door, northwest side"
+    note: "Light block on the map. Check in game whether it is a door and how it opens."
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -63,13 +57,13 @@ Expect shooting: the guard in the front office opened fire in our run. **(verifi
 - Smaller rooms run along the northwest side and the north end. **(verified)**
 - Bank icon on the east wall, about two thirds of the way down. **(verified)**
 - Parking lot on the northeast side. **(verified)**
-- Two small markers that match the Features icon on the card: one inside at the south tip, one outside on the east side. They look like ATM markers. **(verified on map, meaning unconfirmed)**
+- Two ATM icons on the map: a white one inside at the south tip and a green one outside on the east side. White is an ATM inside the building, green is a towable ATM outside. **(verified on map)**
 - Red shaded zone across the road to the southwest. Unknown what it is. **(verified on map)**
 - Fleeca Peacock Bay is listed as close by, so the two could be done in one trip. **(reported)**
 
 The top edge of the lot is hidden behind the menu bar in our map screenshot. The interior rooms are all visible.
 
-On the floor plan, the east wall is drawn straight where the bank icon covered it, and the south wall where the feature marker covered it.
+On the floor plan, the east wall is drawn straight where the bank icon covered it, and the south wall where the ATM icon covered it.
 
 ## Payout
 

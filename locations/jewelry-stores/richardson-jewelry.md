@@ -11,13 +11,15 @@ summary:
   Status: "Done once, clean getaway"
   Verdict: "Worth it. Decent take, clean getaway"
 annotations:
-  - at: [85, 152]
-    kind: entrance
+  - at: [83, 153]
+    kind: door
+    access: unknown
     label: "Back door"
     note: "West wall of the second back room. Our way in."
     status: verified
-  - at: [1264, 222]
-    kind: entrance
+  - at: [1265, 223]
+    kind: door
+    access: unknown
     label: "Showroom door"
     note: "East wall of the showroom."
     status: verified

@@ -11,16 +11,10 @@ summary:
   Status: "Done. Cash drawer and safe both ticked"
   Verdict: "Open, needs our own take"
 annotations:
-  - at: [292, 652]
-    kind: info
-    label: "Bank icon"
-    note: "Where the map places the bank icon, at the southwest corner."
-    status: verified
-  - at: [275, 434]
-    kind: info
-    label: "Grey block on the west wall"
-    note: "Seen on the map. Purpose unknown, possibly a side door."
-    status: verified
+  - at: [276, 434]
+    kind: candidate
+    label: "Possible door, west wall"
+    note: "Grey block on the map. Check in game whether it is a door and how it opens."
   - at: [431, 193]
     kind: info
     label: "Toilet"

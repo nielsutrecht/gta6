@@ -127,10 +127,14 @@ const siteName = 'GTA 6 heist notes';
     --plan-lot: #d3d8cc;
     --plan-floor: #f6f8f1;
     --plan-wall: #5c6156;
-    --k-entrance: #1d63c9;
-    --k-loot: #a36200;
-    --k-security: #bf3030;
-    --k-info: #5d6470;
+    --k-open: #2f7d4f;
+    --k-snapgun: #a36200;
+    --k-charge: #bf3030;
+    --k-unknown: #5d6470;
+    --k-atm: #1d63c9;
+    --k-loot: #7a45b8;
+    --k-security: #b0336b;
+    --k-info: #1f7a85;
     margin: 1.5rem 0;
   }
   @media (prefers-color-scheme: dark) {
@@ -138,10 +142,14 @@ const siteName = 'GTA 6 heist notes';
       --plan-lot: #2a2e2d;
       --plan-floor: #4a504d;
       --plan-wall: #a9b2ac;
-      --k-entrance: #3f86ee;
-      --k-loot: #c98a1c;
-      --k-security: #e05555;
-      --k-info: #808894;
+      --k-open: #3d9a66;
+      --k-snapgun: #c98a1c;
+      --k-charge: #e05555;
+      --k-unknown: #808894;
+      --k-atm: #3f86ee;
+      --k-loot: #9a68d8;
+      --k-security: #d4558c;
+      --k-info: #2f9aa6;
     }
   }
   .plan-frame {
@@ -197,8 +205,34 @@ const siteName = 'GTA 6 heist notes';
     position: absolute;
     transform: translate(-50%, -50%);
   }
-  .kind-entrance {
-    --k: var(--k-entrance);
+  /* Doors are square and coloured by how they open. */
+  .plan-marker.kind-door,
+  .plan-marker.kind-candidate,
+  .plan-legend li.kind-door::before,
+  .plan-legend li.kind-candidate::before {
+    border-radius: 4px;
+  }
+  .access-open {
+    --k: var(--k-open);
+  }
+  .access-snapgun {
+    --k: var(--k-snapgun);
+  }
+  .access-charge {
+    --k: var(--k-charge);
+  }
+  .access-unknown {
+    --k: var(--k-unknown);
+  }
+  /* A possible door: hollow and dashed until it is verified. */
+  .plan-marker.kind-candidate,
+  .plan-legend li.kind-candidate::before {
+    background: var(--bg);
+    color: var(--fg);
+    border: 2px dashed var(--fg);
+  }
+  .kind-atm {
+    --k: var(--k-atm);
   }
   .kind-loot {
     --k: var(--k-loot);

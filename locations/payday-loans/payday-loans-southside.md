@@ -11,16 +11,19 @@ summary:
   Status: "Done once"
   Verdict: "Low value as a plain run, retry with Yasmani's tip"
 annotations:
-  - at: [421, 528]
-    kind: info
-    label: "Store icon"
-    note: "Where the map places the store icon, on the east wall near the southeast corner."
+  - at: [356, 664]
+    kind: atm
+    label: "ATM"
+    note: "Inside, at the south wall."
     status: verified
-  - at: [350, 660]
-    kind: info
-    label: "Feature marker"
-    note: "Seen on the map at the south wall. Looks like an ATM marker, meaning unconfirmed."
-    status: verified
+  - at: [84, 410]
+    kind: candidate
+    label: "Possible door, west wall"
+    note: "Light block on the map. Check in game whether it is a door and how it opens."
+  - at: [227, 71]
+    kind: candidate
+    label: "Possible door, north wall"
+    note: "Light block on the map. Check in game whether it is a door and how it opens."
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -55,7 +58,7 @@ So this store is two separate trips: the side door for the safe, the front for e
 - Rectangular building, longer north to south. **(verified)**
 - One wide public room across the south end. Store icon on the east wall near the southeast corner. **(verified)**
 - A diagonal wall cuts through the middle section, with back rooms filling the north half. **(verified)**
-- Small marker at the south wall that matches the Features icon on the card. Looks like an ATM marker. **(verified on map, meaning unconfirmed)**
+- White ATM icon at the south wall: an ATM inside the building. **(verified on map)**
 - Across from the strip mall with Ernesto's Pawn and Mami's Grocery Market, next to a tattoo parlor. **(reported)**
 
 There is no clean map screenshot yet. The only one has the map card open, so the store icon overlaps the east wall. On the floor plan, the east wall is drawn straight through that spot.

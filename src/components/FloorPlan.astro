@@ -5,10 +5,13 @@
 
 interface Annotation {
   at: [number, number];
-  kind: 'entrance' | 'loot' | 'security' | 'info';
+  kind: 'door' | 'candidate' | 'atm' | 'loot' | 'security' | 'info';
   label: string;
   note?: string;
-  status: 'verified' | 'reported';
+  /** Doors only: how the door opens. */
+  access?: 'open' | 'snapgun' | 'charge' | 'unknown';
+  /** Every kind except candidate. */
+  status?: 'verified' | 'reported';
 }
 
 interface Props {
@@ -57,7 +60,23 @@ if (source) {
 }
 
 const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(2)}%`;
-const kindLabel = { entrance: 'Entrance', loot: 'Loot', security: 'Security', info: 'Info' };
+const kindLabel = {
+  door: 'Door',
+  candidate: 'Possible door',
+  atm: 'ATM',
+  loot: 'Loot',
+  security: 'Security',
+  info: 'Info',
+};
+const accessLabel = {
+  open: 'open',
+  snapgun: 'snap gun',
+  charge: 'charge',
+  unknown: 'access unknown',
+};
+// A door's colour is its access state; every other kind has its own colour.
+const markerClass = ({ kind, access }: Annotation) =>
+  kind === 'door' ? `kind-door access-${access}` : `kind-${kind}`;
 ---
 
 {
@@ -73,10 +92,10 @@ const kindLabel = { entrance: 'Entrance', loot: 'Loot', security: 'Security', in
         <span class="plan-north" title="North is up">
           N
         </span>
-        {annotations.map(({ at, kind }, index) => (
+        {annotations.map((annotation, index) => (
           <span
-            class={`plan-marker kind-${kind}`}
-            style={`left: ${percent(at[0], width)}; top: ${percent(at[1], height)}`}
+            class={`plan-marker ${markerClass(annotation)}`}
+            style={`left: ${percent(annotation.at[0], width)}; top: ${percent(annotation.at[1], height)}`}
             aria-hidden="true"
           >
             {index + 1}
@@ -85,12 +104,19 @@ const kindLabel = { entrance: 'Entrance', loot: 'Loot', security: 'Security', in
       </div>
       {annotations.length > 0 && (
         <ol class="plan-legend">
-          {annotations.map(({ kind, label, note, status }) => (
-            <li class={`kind-${kind}`}>
-              <strong>{label}</strong>
-              {note && <span>: {note}</span>}{' '}
+          {annotations.map((annotation) => (
+            <li class={markerClass(annotation)}>
+              <strong>{annotation.label}</strong>
+              {annotation.note && <span>: {annotation.note}</span>}{' '}
               <span class="meta">
-                {kindLabel[kind]} · <span class={`mark-${status}`}>{status}</span>
+                {kindLabel[annotation.kind]}
+                {annotation.access && ` · ${accessLabel[annotation.access]}`}
+                {' · '}
+                {annotation.status ? (
+                  <span class={`mark-${annotation.status}`}>{annotation.status}</span>
+                ) : (
+                  'to verify'
+                )}
               </span>
             </li>
           ))}

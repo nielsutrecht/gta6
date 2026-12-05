@@ -2,7 +2,6 @@
 
 ## Purpose
 How the location notes in `locations/` become pages on the site: the content source, the frontmatter contract, the index and location pages, and the rule that screenshots are never tracked or published.
-
 ## Requirements
 ### Requirement: Location notes are the content source
 The site SHALL treat every markdown file at `locations/<category>/<slug>.md` as one location. The category and the slug SHALL be taken from the file path. Adding, renaming or removing a location SHALL require no change outside `locations/`.
@@ -35,7 +34,7 @@ Each location note SHALL have frontmatter with a `title` (text) and a `summary` 
 - **THEN** the build succeeds and the row is shown on that location's page
 
 ### Requirement: Location page
-The site SHALL serve one page per location at `/<category>/<slug>/` under the base path. The page SHALL show, in this order: a link back to the index with the category label, the title as the page heading, the summary as a two-column table with rows in the order written in the frontmatter, and the rendered body of the note. The browser title SHALL contain the location title.
+The site SHALL serve one page per location at `/<category>/<slug>/` under the base path. The page SHALL show, in this order: a link back to the index with the category label, the title as the page heading, the summary as a two-column table with rows in the order written in the frontmatter, the floor plan with its annotations when the location has a plan, and the rendered body of the note. The browser title SHALL contain the location title.
 
 #### Scenario: Viewing a location
 - **WHEN** a reader opens `/gta6/banks/lombank-peacock-bay/`
@@ -44,6 +43,14 @@ The site SHALL serve one page per location at `/<category>/<slug>/` under the ba
 #### Scenario: Body formatting is preserved
 - **WHEN** a note's body contains headings, lists, tables and bold text
 - **THEN** the page renders them as the corresponding HTML elements
+
+#### Scenario: Location with a floor plan
+- **WHEN** a reader opens the page of a location that has a plan
+- **THEN** the plan appears after the summary table and before the first section of the note
+
+#### Scenario: Location without a floor plan
+- **WHEN** a reader opens the page of a location that has no plan
+- **THEN** the note's sections follow the summary table directly
 
 ### Requirement: Index page
 The site SHALL serve an index at the base path that lists every location exactly once, grouped by category. Each entry SHALL be the location's title, linking to its page. Categories SHALL be ordered alphabetically, and locations alphabetically by title within a category. The category label SHALL be the folder name with hyphens replaced by spaces and the first letter capitalised.

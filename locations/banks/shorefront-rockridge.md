@@ -9,21 +9,15 @@ summary:
   Requires: "Dye pack jammer (from Credit Check, Chapter 3)"
   Verdict: "Low priority"
 annotations:
-  - at: [783, 553]
-    kind: info
-    label: "Bank icon"
-    note: "Where the map places the bank icon, at the southeast corner."
+  - at: [860, 544]
+    kind: atm
+    label: "ATM"
+    note: "Inside, by the east wall."
     status: verified
-  - at: [855, 543]
-    kind: info
-    label: "Feature marker, inside"
-    note: "Seen on the map by the east wall. Meaning unconfirmed."
-    status: verified
-  - at: [170, 594]
-    kind: info
-    label: "Feature marker, outside"
-    note: "Seen on the map southwest of the bank. Meaning unconfirmed."
-    status: verified
+  - at: [458, 127]
+    kind: candidate
+    label: "Possible door, north wall"
+    note: "Light block on the map. Check in game whether it is a door and how it opens."
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
@@ -57,7 +51,7 @@ Do not waste time here while the wanted level is building.
 - One armed guard near the counter. **(reported)**
 - Rooms to know: teller counter, security room, manager's office, dial door at the back. **(reported)**
 
-On the floor plan, the area under the bank icon, the cursor and the feature marker at the southeast corner is filled in as floor.
+On the floor plan, the area under the bank icon, the cursor and the ATM icon at the southeast corner is filled in as floor.
 
 ## Payout
 
