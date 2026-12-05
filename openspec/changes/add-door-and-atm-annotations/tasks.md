@@ -36,5 +36,5 @@
 
 ## 6. Ship
 
-- [ ] 6.1 Commit and push to `main`
-- [ ] 6.2 Watch the workflow run to success and check one plan on the live site
+- [x] 6.1 Commit and push to `main`
+- [x] 6.2 Watch the workflow run to success and check one plan on the live site
