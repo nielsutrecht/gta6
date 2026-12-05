@@ -1,7 +1,7 @@
 ## 1. Spike: trace Lombank
 
 - [x] 1.1 Add `sharp` as a dev dependency and a `trace` script in `package.json`
-- [x] 1.2 Write `scripts/trace-floorplan.mjs`: read the crop, classify pixels into floor, lot and other by nearest reference colour, with the lot mask including the floor
+- [x] 1.2 Write `scripts/trace-floorplan.mjs`: read the crop, classify pixels into floor, lot and background by brightness, with the lot mask including the floor
 - [x] 1.3 Add mask cleaning: fill holes and drop specks below the minimum region size
 - [x] 1.4 Add boundary tracing (outer boundaries and real holes) and Douglas-Peucker simplification
 - [x] 1.5 Emit the SVG in the base plan format: `viewBox` in source pixels, groups `lot` and `floor`, classes only
@@ -11,9 +11,9 @@
 ## 2. Trace tool behaviour
 
 - [x] 2.1 Add options for the brightness thresholds, minimum region size and simplification tolerance, with defaults
-- [x] 2.4 Add `--paint` and `--straighten` for icons on walls, record the command in the plan's `<desc>`, and add `scripts/compare-floorplan.mjs`
 - [x] 2.2 Refuse to overwrite an existing output without `--force`; fail with a clear error on a missing input
 - [x] 2.3 Report the number of lot and floor regions and the output size
+- [x] 2.4 Add `--paint` and `--straighten` for icons on walls, record the command in the plan's `<desc>`, and add `scripts/compare-floorplan.mjs`
 
 ## 3. Annotation data
 
@@ -22,7 +22,7 @@
 
 ## 4. Display
 
-- [x] 4.1 Add `src/components/FloorPlan.astro`: load the plan beside the note as raw SVG, emit an inline `<svg>` with the base groups, a north arrow and numbered markers sized relative to the `viewBox`
+- [x] 4.1 Add `src/components/FloorPlan.astro`: load the plan beside the note as raw SVG, emit an inline `<svg>` with the base groups, a north indicator and numbered markers positioned over the plan by percentage
 - [x] 4.2 Add the legend list below the plan: number, label, note, kind and status per annotation
 - [x] 4.3 Add plan styles to the stylesheet: lot, floor and marker colours per kind for light and dark, responsive width
 - [x] 4.4 Place the component on the location page between the summary table and the body; render nothing when there is no plan
@@ -46,5 +46,5 @@
 
 ## 7. Ship
 
-- [ ] 7.1 Commit and push to `main`
-- [ ] 7.2 Watch the workflow run to success and check one plan on the live site
+- [x] 7.1 Commit and push to `main`
+- [x] 7.2 Watch the workflow run to success and check one plan on the live site
