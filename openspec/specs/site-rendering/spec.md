@@ -19,10 +19,10 @@ The site SHALL treat every markdown file at `locations/<category>/<slug>.md` as 
 - **THEN** the site does not create a page for it and the build succeeds
 
 ### Requirement: Notes declare a title and a summary in frontmatter
-Each location note SHALL have frontmatter with a `title` (text) and a `summary` (an ordered mapping of label to text). The build SHALL fail, naming the file, when a note lacks either field or has a field of the wrong shape. Summary labels SHALL NOT be restricted to a fixed set.
+Each location note SHALL have frontmatter with a `title` (text), an `added` date (`YYYY-MM-DD`, the day the note was first written) and a `summary` (an ordered mapping of label to text). The build SHALL fail, naming the file, when a note lacks any of these fields or has a field of the wrong shape. Summary labels SHALL NOT be restricted to a fixed set.
 
 #### Scenario: Valid note
-- **WHEN** a note has a `title` and a `summary` with any number of label and text pairs
+- **WHEN** a note has a `title`, an `added` date and a `summary` with any number of label and text pairs
 - **THEN** the build succeeds and the note is rendered
 
 #### Scenario: Missing title
@@ -53,7 +53,7 @@ The site SHALL serve one page per location at `/<category>/<slug>/` under the ba
 - **THEN** the note's sections follow the summary table directly
 
 ### Requirement: Index page
-The site SHALL serve an index at the base path that lists every location exactly once, grouped by category. Each entry SHALL be the location's title, linking to its page. Categories SHALL be ordered alphabetically, and locations alphabetically by title within a category. The category label SHALL be the folder name with hyphens replaced by spaces and the first letter capitalised.
+The site SHALL serve an index at the base path that lists every location exactly once, grouped by category. Each category SHALL be a table with the columns "Location", "Take" and "Date added". Each row SHALL show the location's title, linking to its page, the text of its "Take value (map card)" summary row, or a dash when the note has none, and its `added` date. Categories SHALL be ordered alphabetically, and locations alphabetically by title within a category. The category label SHALL be the folder name with hyphens replaced by spaces and the first letter capitalised.
 
 #### Scenario: Index lists all locations
 - **WHEN** a reader opens `/gta6/` with the five current notes

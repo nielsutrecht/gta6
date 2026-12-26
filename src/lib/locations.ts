@@ -7,6 +7,21 @@ export interface Location {
   title: string;
 }
 
+/** The summary row the index shows as a location's take. */
+export const TAKE_LABEL = 'Take value (map card)';
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** 2026-12-25 -> "25 Dec 2026" */
+export function formatDate(date: Date): string {
+  return dateFormat.format(date);
+}
+
 /** "payday-loans" -> "Payday loans" */
 export function categoryLabel(category: string): string {
   const words = category.replaceAll('-', ' ');

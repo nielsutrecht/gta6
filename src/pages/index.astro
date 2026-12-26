@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { categoryLabel, getLocations, href } from '../lib/locations';
+import { categoryLabel, formatDate, getLocations, href, TAKE_LABEL } from '../lib/locations';
 
 const locations = await getLocations();
 const categories = [...new Set(locations.map((l) => l.category))];
@@ -12,15 +12,32 @@ const categories = [...new Set(locations.map((l) => l.category))];
     categories.map((category) => (
       <section>
         <h2>{categoryLabel(category)}</h2>
-        <ul class="loc-list">
-          {locations
-            .filter((l) => l.category === category)
-            .map((l) => (
-              <li>
-                <a href={href(`/${l.category}/${l.slug}/`)}>{l.title}</a>
-              </li>
-            ))}
-        </ul>
+        <table class="loc-list">
+          <thead>
+            <tr>
+              <th scope="col">Location</th>
+              <th scope="col">Take</th>
+              <th scope="col">Date added</th>
+            </tr>
+          </thead>
+          <tbody>
+            {locations
+              .filter((l) => l.category === category)
+              .map((l) => (
+                <tr>
+                  <td>
+                    <a href={href(`/${l.category}/${l.slug}/`)}>{l.title}</a>
+                  </td>
+                  <td>{l.entry.data.summary[TAKE_LABEL] ?? '—'}</td>
+                  <td class="loc-date">
+                    <time datetime={l.entry.data.added.toISOString().slice(0, 10)}>
+                      {formatDate(l.entry.data.added)}
+                    </time>
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
       </section>
     ))
   }

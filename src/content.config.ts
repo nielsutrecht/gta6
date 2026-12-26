@@ -30,6 +30,8 @@ const locations = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './locations' }),
   schema: z.object({
     title: z.string().min(1),
+    // The day the note was first written, as YYYY-MM-DD.
+    added: z.coerce.date(),
     // Ordered label -> text pairs, rendered as the summary table.
     summary: z.record(z.string(), z.coerce.string()),
     annotations: z.array(annotation).optional(),

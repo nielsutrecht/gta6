@@ -1,5 +1,6 @@
 ---
 title: "Richardson Jewelry & Diamonds"
+added: 2026-12-05
 summary:
   Type: "Jewelry store. Card text: large, low-end jewelry store with a range of merchandise"
   Area: "Downtown, Vice City"

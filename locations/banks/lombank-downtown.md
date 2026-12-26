@@ -1,5 +1,6 @@
 ---
 title: "Lombank, Downtown"
+added: 2026-12-25
 summary:
   Type: "Large bank (big bank job)"
   Area: "Downtown, Vice City"

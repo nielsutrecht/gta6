@@ -1,5 +1,6 @@
 ---
 title: "Fleeca, Ocean Beach"
+added: 2026-12-05
 summary:
   Type: "Small bank (bank job)"
   Area: "Ocean Beach, Vice City (Vice-Dale County)"

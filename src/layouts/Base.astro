@@ -271,12 +271,16 @@ const siteName = 'GTA 6 heist notes';
     font-size: 0.9rem;
     margin: 1rem 0 0;
   }
-  .loc-list {
-    list-style: none;
-    padding: 0;
+  .loc-list th {
+    color: var(--muted);
+    font-weight: 400;
   }
-  .loc-list li {
-    padding: 0.35rem 0;
-    border-bottom: 1px solid var(--line);
+  .loc-list th:first-child {
+    width: 40%;
+  }
+  .loc-list .loc-date,
+  .loc-list th:last-child {
+    white-space: nowrap;
+    padding-right: 0;
   }
 </style>

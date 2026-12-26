@@ -1,5 +1,6 @@
 ---
 title: "Payday Loans Store, Southside"
+added: 2026-12-05
 summary:
   Type: "Payday loans store"
   Area: "Southside, Vice City (Vice-Dale County)"
