@@ -7,7 +7,7 @@ summary:
   Security: "High"
   Take value (map card): "$100,000 to $150,000 in marked bills"
   Loot points: "Cash drawer, safe, vault"
-  Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the north door (reported) or a sticky bomb for the side door. A security van delivery for the vault (reported)"
+  Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the north door or a sticky bomb for the side door. A security van delivery for the vault (reported)"
   Our take: "Safe only: $15,800 in marked bills, before selling"
   Status: "Partial run to scope it out. Safe emptied, vault not done"
   Verdict: "Come back for the vault, the safe alone is thin"
@@ -16,8 +16,8 @@ annotations:
     kind: door
     access: snapgun
     label: "North door"
-    note: "Staff door in the alley, next to a High Voltage sign. Seen by us, needs no explosive. That it takes the snap gun comes from another guide."
-    status: reported
+    note: "Staff door in the alley, next to a High Voltage sign. Opens with the snap gun, no explosive needed."
+    status: verified
   - at: [75, 690]
     kind: door
     access: charge
@@ -67,8 +67,8 @@ The north door and the garage beside it look good for the getaway. The safe alon
 
 ## Getting in
 
-- North door: a grey staff door in the alley behind the bank, between two yellow bollards, with a Fleeca staff sign on the left and a High Voltage sign on the right. No explosive needed. **(verified)**
-- Another guide opens this same door with the snap gun and calls it the best way in. **(reported)**
+- North door: a grey staff door in the alley behind the bank, between two yellow bollards, with a Fleeca staff sign on the left and a High Voltage sign on the right. The snap gun opens it, no explosive needed. **(verified)**
+- Another guide calls this door the best way in. **(reported)**
 - Side door: on the west wall, halfway down the building. Needs a sticky bomb. **(verified)**
 - Front door: the main entrance on the south wall, where the bank icon sits. Opens into the lobby. **(verified)**
 - A camera hangs on the alley wall between the garage and the north door, with a camera warning sign below it. **(verified)**
@@ -136,7 +136,6 @@ The floor plan is stitched from two map screenshots. The map draws the outer wal
 
 ## To check on the next run
 
-- Does the snap gun open the north door?
 - Does the getaway from the garage work?
 - Does blowing the side door set off the alarm at once?
 - What Yasmani pays for the $15,800 from the safe.
