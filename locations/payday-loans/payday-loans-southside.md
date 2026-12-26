@@ -5,7 +5,7 @@ summary:
   Type: "Payday loans store"
   Area: "Southside, Vice City (Vice-Dale County)"
   Security: "Medium"
-  Take value (map card): "$5,000 to $15,000 in marked bills"
+  Take value (map card): "$5,000 - $15,000"
   Loot points: "Back room safe, counter cash, staff room behind the inner door"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the quiet route"
   Our take: "About $6,500 after selling to Yasmani, safe included"

@@ -5,7 +5,7 @@ summary:
   Type: "Jewelry store. Card text: large, low-end jewelry store with a range of merchandise"
   Area: "Downtown, Vice City"
   Security: "Medium"
-  Take value (map card): "$4,500 to $12,000 in jewelry"
+  Take value (map card): "$4,500 - $12,000"
   Loot points: "Back room safe. Display cases as well (reported)"
   Requires: "Snap gun for locked doors (reported)"
   Our take: "About $10,300: $1,400 in cash plus $8,900 from Yasmani for the jewelry"

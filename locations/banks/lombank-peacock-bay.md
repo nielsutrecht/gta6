@@ -6,7 +6,7 @@ summary:
   Area: "Peacock Bay, Vice City (Vice-Dale County)"
   Street: "SW 5th Ave"
   Security: "Medium"
-  Take value (map card): "$5,000 to $20,000 in marked bills"
+  Take value (map card): "$5,000 - $20,000"
   Loot points: "Cash drawer, safe"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the back door"
   Our take: "About $20,000 in total, counting Yasmani's payout for the marked bills"

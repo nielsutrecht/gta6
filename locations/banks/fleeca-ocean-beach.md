@@ -5,7 +5,7 @@ summary:
   Type: "Small bank (bank job)"
   Area: "Ocean Beach, Vice City (Vice-Dale County)"
   Security: "Medium"
-  Take value (map card): "$5,000 to $15,000 in marked bills"
+  Take value (map card): "$5,000 - $15,000"
   Loot points: "Cash drawer, safe"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3)"
   Safe code: "9283, from Yasmani"

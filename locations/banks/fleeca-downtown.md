@@ -5,7 +5,7 @@ summary:
   Type: "Large bank (big bank job)"
   Area: "Downtown, Vice City"
   Security: "High"
-  Take value (map card): "$100,000 to $150,000 in marked bills"
+  Take value (map card): "$100,000 - $150,000"
   Loot points: "Cash drawer, safe, vault"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the north door or a sticky bomb for the side door. A security van delivery for the vault (reported)"
   Our take: "Safe only: $15,800 in marked bills, before selling"
