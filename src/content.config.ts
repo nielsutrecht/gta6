@@ -32,6 +32,9 @@ const locations = defineCollection({
     title: z.string().min(1),
     // The day the note was first written, as YYYY-MM-DD.
     added: z.coerce.date(),
+    // Splits a category on the index, e.g. "Big banks" within banks.
+    // Notes without one are listed under the category label.
+    group: z.string().min(1).optional(),
     // Ordered label -> text pairs, rendered as the summary table.
     summary: z.record(z.string(), z.coerce.string()),
     annotations: z.array(annotation).optional(),

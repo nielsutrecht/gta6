@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import { categoryLabel, formatDate, getLocations, href, TAKE_LABEL } from '../lib/locations';
+import { formatDate, getLocations, href, TAKE_LABEL } from '../lib/locations';
 
 const locations = await getLocations();
-const categories = [...new Set(locations.map((l) => l.category))];
+const sections = [...new Set(locations.map((l) => l.section))];
 ---
 
 <Base>
   <h1>Locations</h1>
   {
-    categories.map((category) => (
+    sections.map((section) => (
       <section>
-        <h2>{categoryLabel(category)}</h2>
+        <h2>{section}</h2>
         <table class="loc-list">
           <thead>
             <tr>
@@ -22,7 +22,7 @@ const categories = [...new Set(locations.map((l) => l.category))];
           </thead>
           <tbody>
             {locations
-              .filter((l) => l.category === category)
+              .filter((l) => l.section === section)
               .map((l) => (
                 <tr>
                   <td>

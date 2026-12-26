@@ -1,6 +1,7 @@
 ---
 title: "Lombank, Peacock Bay"
 added: 2026-12-05
+group: "Small banks"
 summary:
   Type: "Small bank (bank job)"
   Area: "Peacock Bay, Vice City (Vice-Dale County)"

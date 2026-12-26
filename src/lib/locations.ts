@@ -5,6 +5,8 @@ export interface Location {
   category: string;
   slug: string;
   title: string;
+  /** The index heading this location is listed under: its group, or else its category label. */
+  section: string;
 }
 
 /** The summary row the index shows as a location's take. */
@@ -28,15 +30,21 @@ export function categoryLabel(category: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** All locations, sorted by category and then by title. */
+/** All locations, sorted by category, then by section, then by title. */
 export async function getLocations(): Promise<Location[]> {
   const entries = await getCollection('locations');
   return entries
     .map((entry) => {
       const [category, slug] = entry.id.split('/');
-      return { entry, category, slug, title: entry.data.title };
+      const section = entry.data.group ?? categoryLabel(category);
+      return { entry, category, slug, title: entry.data.title, section };
     })
-    .sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
+    .sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) ||
+        a.section.localeCompare(b.section) ||
+        a.title.localeCompare(b.title),
+    );
 }
 
 /** Prefix an internal path with the configured base ("/gta6"). */

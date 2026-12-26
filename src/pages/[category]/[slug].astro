@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FloorPlan from '../../components/FloorPlan.astro';
-import { categoryLabel, getLocations, href } from '../../lib/locations';
+import { getLocations, href } from '../../lib/locations';
 
 export async function getStaticPaths() {
   const locations = await getLocations();
@@ -19,7 +19,7 @@ const summary = Object.entries(location.entry.data.summary);
 
 <Base title={location.title}>
   <p class="crumb">
-    <a href={href('/')}>Locations</a> / {categoryLabel(location.category)}
+    <a href={href('/')}>Locations</a> / {location.section}
   </p>
   <article>
     <h1>{location.title}</h1>
