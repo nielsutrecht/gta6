@@ -8,28 +8,29 @@ summary:
   Security: "High"
   Take value (map card): "$135,000 - $205,000"
   Loot points: "Cash drawer, safe, vault"
-  Requires: "Dye pack jammer (from Credit Check, Chapter 3). A security van delivery for the vault (reported)"
-  Status: "Not done. Cash drawer, safe and vault all unticked"
-  Verdict: "Open, scouted only"
+  Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the back door, or break in through the garage door. A security van delivery for the vault (reported)"
+  Our take: "Safe only: about $24,000 (Yasmani's price for the marked bills)"
+  Status: "Partial run to get the layout. Safe emptied, vault not done"
+  Verdict: "Come back for the vault"
 annotations:
   - at: [197, 630]
     kind: door
-    access: unknown
+    access: snapgun
     label: "Back door"
-    note: "West end of the long corridor. We stood in front of this entryway. Guides say a snap gun or lockpick opens the side door here."
+    note: "West end of the long corridor. Opens with the snap gun."
     status: verified
   - at: [199, 264]
-    kind: candidate
-    label: "Possible door, west wall (wide)"
-    note: "Wide light block on the west wall of the northwest room, north of the back door. Guides describe a loading shutter beside the side door, so this is probably it."
-  - at: [506, 115]
-    kind: candidate
-    label: "Possible door, north wall"
-    note: "Grey strip along the north wall of the northwest room. Check in game whether it is a shutter or a door."
+    kind: door
+    access: breakin
+    label: "Garage door"
+    note: "Wide door on the west wall of the northwest room, north of the back door. You can break in here."
+    status: verified
   - at: [1401, 933]
-    kind: candidate
-    label: "Possible door, southeast wall"
-    note: "Light strip on the diagonal wall where the bank icon sits. Most likely the main entrance."
+    kind: door
+    access: open
+    label: "Main entrance"
+    note: "On the diagonal southeast wall, where the bank icon sits. Opens into the lobby."
+    status: verified
   - at: [1325, 158]
     kind: atm
     label: "ATM"
@@ -40,38 +41,65 @@ annotations:
     label: "ATM"
     note: "Inside, at the south end of the lobby."
     status: verified
+  - at: [694, 404]
+    kind: loot
+    label: "Vault"
+    note: "West of the centre of the building, north of the long corridor. Marked by us on the plan."
+    status: verified
+  - at: [541, 525]
+    kind: security
+    label: "Security room, safe code"
+    note: "On the north side of the long corridor, a short way in from the back door. The safe code is here."
+    status: verified
+  - at: [1170, 314]
+    kind: loot
+    label: "Safe"
+    note: "In the north part of the building, east of the centre. Held about $24,000 in our run."
+    status: verified
+  - at: [348, 542]
+    kind: info
+    label: "Toilets"
+    note: "In the west of the building, just north of the long corridor."
+    status: verified
 ---
 
 Legend: **(verified)** means seen in our own run or screenshots. **(reported)** means taken from another guide and not yet confirmed by us.
 
 ## Verdict
 
-Open. Scouted only, nothing robbed yet. On paper this is the biggest target so far: the card range is roughly ten times that of the small banks, and it is the first one with a vault. **(verified)**
+Come back for the vault. We did a partial run to get the layout and emptied the safe, which held about $24,000. **(verified)** The card range is roughly ten times that of the small banks, so most of the money should be in the vault.
 
 Other players report Yasmani paying about $180,000 to $217,600 for a full run with the vault, and about $12,200 for a quiet run on the safe alone. **(reported)**
 
 ## Getting in
 
-- Back door: on the west side, at the west end of the long corridor. We stood in front of this entryway. **(verified)**
-- Guides describe a side door in the back alley under a "Business Access Only" sign. One says the snap gun opens it, another the lockpick. This is most likely our back door. **(reported)**
-- Beside it is a loading shutter that lifts by hand and leads into the loading bay. On the map that fits the wide block on the west wall, north of the back door. **(reported)**
+- Back door: on the west side, at the west end of the long corridor. The snap gun opens it. **(verified)**
+- Guides describe this door as a side door in the back alley under a "Business Access Only" sign. One of them opens it with the lockpick instead. **(reported)**
+- Garage door: the wide door on the west wall, north of the back door. You can break in here. **(verified)**
+- Guides describe it as a loading shutter that lifts by hand and leads into the loading bay. **(reported)**
 - Driving a car into the loading bay set off the alarm at once in another player's run. **(reported)**
-- Front door: the main entrance into the lobby, where two guards stand. **(reported)**
+- Main entrance: on the diagonal southeast wall, where the bank icon sits. Opens into the lobby. **(verified)**
+- Two guards stand at the main entrance. **(reported)**
 
 ## Inside
 
-- The security room is the first stop from the side door. One guard sits there, and the PC shows the safe code. **(reported)**
-- The safe room lies deeper in, past a large meeting room, and connects on to the cash drawers in the lobby. Using that connection alerts security. **(reported)**
+- The security room is on the north side of the long corridor, a short way in from the back door. The safe code is there. **(verified)**
+- One guard sits in the security room, and the code is on the PC. **(reported)**
+- The safe is in the north part of the building, east of the centre. **(verified)**
+- The safe room lies past a large meeting room, and connects on to the cash drawers in the lobby. Using that connection alerts security. **(reported)**
 - The door by door route is in the gta6bible guide listed under Sources.
 
 ## Safe
 
-- The code changes every time. It is read from an email on the security room PC. **(reported)**
+- Held about $24,000 in our run. **(verified)**
+- The code is in the security room. **(verified)**
+- The code changes every time. Guides read it from an email on the security room PC. **(reported)**
 - An explosive opens the safe as well. **(reported)**
 - In through the side door, safe only, and out the same way is the quiet option. **(reported)**
 
 ## Vault
 
+- It is west of the centre of the building, north of the long corridor. **(verified)**
 - The vault door only stands open while a security van is delivering. **(reported)**
 - Yasmani sells a tip that puts a van on the map, priced at $10,000 in one guide. Follow the van to the bank. **(reported)**
 - Looting the vault brings four stars. **(reported)**
@@ -82,8 +110,8 @@ Other players report Yasmani paying about $180,000 to $217,600 for a full run wi
 
 - Large building on its own lot. The lobby is the big octagonal room in the southeast, with a round desk in the middle. **(verified)**
 - A long corridor runs from the middle of the building west to the back door. **(verified)**
-- Back rooms fill the north and west. The largest is the northwest room, with a wide light block on its west wall and a grey strip on its north wall. **(verified)**
-- Bank icon on the diagonal southeast wall, on a light strip that looks like the main entrance. **(verified on map)**
+- Back rooms fill the north and west. The largest is the northwest room, with the garage door on its west wall. The grey strip on its north wall is not a door. **(verified)**
+- The main entrance is on the diagonal southeast wall, under the bank icon. **(verified)**
 - Two white ATM icons, so two ATMs inside: one at the north wall of the east wing, one at the south end of the lobby. **(verified on map)**
 - Buildings with helipads to the east and northeast. Elevated tracks or a highway pass to the south. **(verified on map)**
 - A Pay 'n' Spray is reported close by for the getaway. **(reported)**
@@ -95,20 +123,19 @@ On the floor plan, the southeast wall is drawn straight where the bank icon cove
 ## Payout
 
 - Map card: $135,000 to $205,000. **(verified)**
+- Our run, safe only: about $24,000. Marked bills are counted at Yasmani's price. **(verified)**
 - Yasmani payouts other players report for a full run: $217,600 and $180,360. Vault only: $169,600. Safe only: $12,200. **(reported)**
 
-## To check on the first run
+## To check on the next run
 
-- How the back door opens.
-- Whether the wide block on the west wall is the loading shutter, and what the grey strip on the north wall is.
-- Where the security room, the safe room and the vault are, to mark them on the floor plan.
 - How to get a security van to deliver, and what the tip costs.
 - Guards and cameras.
-- Our take per part: drawers, safe, vault.
+- Our take from the drawers and the vault.
 - Stars on the way out and how we lost them.
 
 ## Sources
 
+- Own partial run, 27 Dec 2026
 - Own screenshots of the map and map card, 25 Dec 2026
 - https://gta6bible.com/robberies/lombank-downtown/
 - https://www.gta6heists.com/robberies/lombank-downtown

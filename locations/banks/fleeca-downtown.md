@@ -9,7 +9,7 @@ summary:
   Take value (map card): "$100,000 - $150,000"
   Loot points: "Cash drawer, safe, vault"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the north door or a sticky bomb for the side door. A security van delivery for the vault (reported)"
-  Our take: "Safe only: $15,800 in marked bills, before selling"
+  Our take: "Safe only: $15,800 (Yasmani's price for the marked bills)"
   Status: "Partial run to scope it out. Safe emptied, vault not done"
   Verdict: "Come back for the vault, the safe alone is thin"
 annotations:
@@ -132,14 +132,13 @@ The floor plan is stitched from two map screenshots. The map draws the outer wal
 ## Payout
 
 - Map card: $100,000 to $150,000. **(verified)**
-- Our run, safe only: $15,800 in marked bills, not sold yet. **(verified)**
+- Our run, safe only: $15,800. Marked bills are counted at Yasmani's price. **(verified)**
 - Safe only, other players: about $15,000 and $18,900. **(reported)**
 
 ## To check on the next run
 
 - Does the getaway from the garage work?
 - Does blowing the side door set off the alarm at once?
-- What Yasmani pays for the $15,800 from the safe.
 - Our take from the drawers and the vault.
 - Stars on the way out and how we lost them.
 
