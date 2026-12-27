@@ -9,7 +9,7 @@ interface Annotation {
   label: string;
   note?: string;
   /** Doors only: how the door opens. */
-  access?: 'open' | 'snapgun' | 'charge' | 'unknown';
+  access?: 'open' | 'snapgun' | 'breakin' | 'charge' | 'inside' | 'unknown';
   /** Every kind except candidate. */
   status?: 'verified' | 'reported';
 }
@@ -59,6 +59,19 @@ if (source) {
   }
 }
 
+// The pin tool exists under the dev server only; the built page has no trace of it.
+const pinTool = import.meta.env.DEV
+  ? {
+      config: JSON.stringify({
+        id,
+        width,
+        height,
+        annotations: annotations.map(({ at, label }) => ({ at, label })),
+      }),
+      script: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/src/scripts/pin-tool.js`,
+    }
+  : undefined;
+
 const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(2)}%`;
 const kindLabel = {
   door: 'Door',
@@ -71,7 +84,9 @@ const kindLabel = {
 const accessLabel = {
   open: 'open',
   snapgun: 'snap gun',
+  breakin: 'break in',
   charge: 'charge',
+  inside: 'opens from inside',
   unknown: 'access unknown',
 };
 // A door's colour is its access state; every other kind has its own colour.
@@ -81,7 +96,7 @@ const markerClass = ({ kind, access }: Annotation) =>
 
 {
   source && (
-    <figure class="plan">
+    <figure class="plan" data-pins={pinTool?.config}>
       <div class="plan-frame" style={`--ratio: ${width} / ${height}`}>
         <svg
           viewBox={`0 0 ${width} ${height}`}
@@ -122,6 +137,7 @@ const markerClass = ({ kind, access }: Annotation) =>
           ))}
         </ol>
       )}
+      {pinTool && <script is:inline type="module" src={pinTool.script} />}
     </figure>
   )
 }

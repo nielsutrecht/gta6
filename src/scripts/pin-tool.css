@@ -1,0 +1,105 @@
+/* Styles for the dev-only pin tool. Loaded by pin-tool.js, never part of the build. */
+.plan[data-pins] .plan-frame {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.plan[data-pins] .plan-marker {
+  cursor: grab;
+}
+/* Enlarged for pinning: full width, however tall that makes the plan. */
+.plan[data-pins].is-large .plan-frame {
+  width: 100%;
+}
+.plan-pending .hint button {
+  font: inherit;
+  padding: 0.1rem 0.5rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.plan[data-pins] .plan-marker.is-dragging {
+  cursor: grabbing;
+  z-index: 5;
+}
+/* A pending pin: a round sticky-note yellow dot, in both colour schemes. */
+.plan-marker.plan-pin {
+  background: #ffe066;
+  color: #1a1a1a;
+  border: 2px dashed #1a1a1a;
+}
+/* A marker the player wrote a note on. */
+.plan-marker.has-note {
+  box-shadow: 0 0 0 3px #ffe066;
+}
+.plan-marker.is-moved {
+  outline: 2px dashed var(--fg);
+  outline-offset: 2px;
+}
+.pin-pop {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  gap: 0.4rem;
+  width: 17rem;
+  max-width: 90vw;
+  padding: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  cursor: default;
+}
+.pin-pop input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.4rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.pin-pop button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.plan-pending {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+.plan-pending .hint,
+.plan-pending .where {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.plan-pending .error {
+  color: var(--warn);
+  font-weight: 600;
+}
+.plan-pending ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+.plan-pending li {
+  padding: 0.2rem 0;
+}
+.plan-pending .n {
+  display: inline-block;
+  min-width: 1.6rem;
+  font-weight: 700;
+}
+.plan-pending .stale {
+  color: var(--warn);
+}

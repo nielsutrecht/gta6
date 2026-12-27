@@ -6,3 +6,6 @@ dist/
 
 # Screenshots are capture input only and are never committed.
 locations/**/img/
+
+# Pending pins from the dev-only pin tool. Processed into the note, then removed.
+locations/**/*.pins.json

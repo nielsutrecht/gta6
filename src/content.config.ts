@@ -17,7 +17,7 @@ const annotation = z.discriminatedUnion('kind', [
     .object({
       ...point,
       kind: z.literal('door'),
-      access: z.enum(['open', 'snapgun', 'charge', 'unknown']),
+      access: z.enum(['open', 'snapgun', 'breakin', 'charge', 'inside', 'unknown']),
       status,
     })
     .strict(),
