@@ -35,10 +35,23 @@ const locations = defineCollection({
     // Splits a category on the index, e.g. "Big banks" within banks.
     // Notes without one are listed under the category label.
     group: z.string().min(1).optional(),
+    // Where the location is on the map (maps/leonida.svg), in map units.
+    // Notes without one are not shown on the map.
+    map: z.tuple([z.number(), z.number()]).optional(),
     // Ordered label -> text pairs, rendered as the summary table.
     summary: z.record(z.string(), z.coerce.string()),
     annotations: z.array(annotation).optional(),
   }),
 });
 
-export const collections = { locations };
+// General notes that are not about one location live in /docs/<slug>.md.
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './docs' }),
+  schema: z.object({
+    title: z.string().min(1),
+    // The day the page was last changed, as YYYY-MM-DD.
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { locations, guides };

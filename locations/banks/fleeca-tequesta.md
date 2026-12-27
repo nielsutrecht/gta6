@@ -1,6 +1,7 @@
 ---
 title: "Fleeca, Tequesta"
 added: 2026-12-27
+map: [983, 1613]
 group: "Big banks"
 summary:
   Type: "Big bank job. The map card calls it a small bank"

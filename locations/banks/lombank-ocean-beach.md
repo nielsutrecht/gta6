@@ -1,6 +1,7 @@
 ---
 title: "Lombank, Ocean Beach (Medium security)"
 added: 2026-12-27
+map: [2160, 885]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"

@@ -1,12 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { formatDate, getLocations, href, TAKE_LABEL } from '../lib/locations';
 
 const locations = await getLocations();
 const sections = [...new Set(locations.map((l) => l.section))];
+const guides = (await getCollection('guides')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
 ---
 
 <Base>
+  {
+    (
+      <section>
+        <h2>General</h2>
+        <ul>
+          <li>
+            <a href={href('/map/')}>Map</a>
+          </li>
+          {guides.map((g) => (
+            <li>
+              <a href={href(`/guides/${g.id}/`)}>{g.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
   <h1>Locations</h1>
   {
     sections.map((section) => (

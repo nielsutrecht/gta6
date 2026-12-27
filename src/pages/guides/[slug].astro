@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, href } from '../../lib/locations';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+---
+
+<Base title={guide.data.title}>
+  <p class="crumb">
+    <a href={href('/')}>Locations</a> / General
+  </p>
+  <article>
+    <h1>{guide.data.title}</h1>
+    <p class="updated">
+      Updated <time datetime={guide.data.updated.toISOString().slice(0, 10)}
+        >{formatDate(guide.data.updated)}</time
+      >
+    </p>
+    <Content />
+  </article>
+</Base>
+
+<script>
+  // Colour the "(verified ...)" and "(reported ...)" markers, as on location pages.
+  for (const strong of document.querySelectorAll('article strong')) {
+    const kind = /^\((verified|reported)/.exec(strong.textContent ?? '')?.[1];
+    if (kind) strong.classList.add('mark', `mark-${kind}`);
+  }
+</script>
+
+<style>
+  .updated {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

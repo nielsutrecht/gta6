@@ -1,6 +1,7 @@
 ---
 title: "Fleeca, VCIA"
 added: 2026-12-27
+map: [591, 1305]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"
@@ -110,6 +111,7 @@ The back entrance takes the snap gun, but a camera watches it: shoot the camera 
 
 - We parked the car at the back. **(verified)**
 - Getting in the car and driving off gave heat on our appearance and on the car. **(verified)**
+- The heat on the car was a surprise: we had disabled the camera at the back entrance before going in. So the camera is not what marks the car. **(verified)**
 - After asking Jason to leave and switching outfits, we could go incognito. **(verified)**
 
 ## Layout
@@ -132,6 +134,7 @@ The top edge of the lot is hidden behind the menu bar and the bottom edge is cut
 
 - How the vault opens.
 - Guards and other cameras.
+- What puts heat on the car when the camera is already out: a second camera, a witness, or being seen getting in.
 - Whether a different getaway car, or swapping cars, avoids the heat on the car.
 - Our take from the drawers and the vault.
 

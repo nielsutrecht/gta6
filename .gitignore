@@ -9,3 +9,9 @@ locations/**/img/
 
 # Pending pins from the dev-only pin tool. Processed into the note, then removed.
 locations/**/*.pins.json
+
+# Map captures are trace input only and are never committed.
+maps/img/
+
+# Pending pins on the map. Processed into the notes, then removed.
+maps/*.pins.json

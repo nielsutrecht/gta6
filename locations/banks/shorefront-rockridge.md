@@ -1,6 +1,7 @@
 ---
 title: "ShoreFront, Rockridge"
 added: 2026-12-05
+map: [778, 661]
 group: "Small banks"
 summary:
   Type: "Small bank (bank job)"

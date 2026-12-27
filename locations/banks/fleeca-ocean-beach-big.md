@@ -1,6 +1,7 @@
 ---
 title: "Fleeca, Ocean Beach (big bank)"
 added: 2026-12-27
+map: [2298, 1037]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"

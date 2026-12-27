@@ -1,6 +1,7 @@
 ---
 title: "Fleeca, Downtown"
 added: 2026-12-25
+map: [1093, 1150]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"

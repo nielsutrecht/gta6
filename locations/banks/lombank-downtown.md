@@ -1,6 +1,7 @@
 ---
 title: "Lombank, Downtown"
 added: 2026-12-25
+map: [1163, 1218]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"
@@ -9,9 +10,9 @@ summary:
   Take value (map card): "$135,000 - $205,000"
   Loot points: "Cash drawer, safe, vault"
   Requires: "Dye pack jammer (from Credit Check, Chapter 3). Snap gun for the back door, or break in through the garage door. A security van delivery for the vault (reported)"
-  Our take: "Safe only: about $24,000 (Yasmani's price for the marked bills)"
-  Status: "Partial run to get the layout. Safe emptied, vault not done"
-  Verdict: "Come back for the vault"
+  Our take: "$182,600 with the vault: safe $22,600, vault about $160,000 (Yasmani's price for the marked bills)"
+  Status: "Done with the vault. Car impounded on the getaway"
+  Verdict: "Worth it. Best take so far"
 annotations:
   - at: [197, 630]
     kind: door
@@ -67,9 +68,11 @@ Legend: **(verified)** means seen in our own run or screenshots. **(reported)** 
 
 ## Verdict
 
-Come back for the vault. We did a partial run to get the layout and emptied the safe, which held about $24,000. **(verified)** The card range is roughly ten times that of the small banks, so most of the money should be in the vault.
+Worth it. A full run with the vault brought $182,600: $22,600 from the safe and about $160,000 from the vault. **(verified)** That is our best take so far, and inside the card range.
 
-Other players report Yasmani paying about $180,000 to $217,600 for a full run with the vault, and about $12,200 for a quiet run on the safe alone. **(reported)**
+We got away incognito, but the car was impounded and has to be collected. **(verified)**
+
+Other players report Yasmani paying about $180,000 to $217,600 for a full run with the vault, which matches ours, and about $12,200 for a quiet run on the safe alone. **(reported)**
 
 ## Getting in
 
@@ -91,7 +94,7 @@ Other players report Yasmani paying about $180,000 to $217,600 for a full run wi
 
 ## Safe
 
-- Held about $24,000 in our run. **(verified)**
+- Held $22,600 in our full run, and about $24,000 in the earlier partial run. **(verified)**
 - The code is in the security room. **(verified)**
 - The code changes every time. Guides read it from an email on the security room PC. **(reported)**
 - An explosive opens the safe as well. **(reported)**
@@ -100,11 +103,17 @@ Other players report Yasmani paying about $180,000 to $217,600 for a full run wi
 ## Vault
 
 - It is west of the centre of the building, north of the long corridor. **(verified)**
+- Held about $160,000 in our run: the total of $182,600 less the $22,600 from the safe. **(verified)**
 - The vault door only stands open while a security van is delivering. **(reported)**
 - Yasmani sells a tip that puts a van on the map, priced at $10,000 in one guide. Follow the van to the bank. **(reported)**
 - Looting the vault brings four stars. **(reported)**
 - The vault holds cash trolleys and deposit boxes. Some boxes need a sticky bomb. **(reported)**
 - Guides disagree on when the vault jobs unlock: midway through Chapter 3, or in Chapter 4. **(reported, conflicting)**
+
+## Getaway
+
+- Getting in and out of the car and switching outfit made us incognito. **(verified)**
+- The car was impounded, so it has to be collected afterwards. **(verified)**
 
 ## Layout
 
@@ -123,18 +132,20 @@ On the floor plan, the southeast wall is drawn straight where the bank icon cove
 ## Payout
 
 - Map card: $135,000 to $205,000. **(verified)**
-- Our run, safe only: about $24,000. Marked bills are counted at Yasmani's price. **(verified)**
+- Our full run: $182,600. Safe $22,600, vault about $160,000. Marked bills are counted at Yasmani's price. **(verified)**
+- Our earlier partial run, safe only: about $24,000. **(verified)**
 - Yasmani payouts other players report for a full run: $217,600 and $180,360. Vault only: $169,600. Safe only: $12,200. **(reported)**
 
 ## To check on the next run
 
-- How to get a security van to deliver, and what the tip costs.
+- A getaway that keeps the car: where to leave it so it is not impounded.
+- What getting the car back from the impound costs.
 - Guards and cameras.
-- Our take from the drawers and the vault.
-- Stars on the way out and how we lost them.
+- Our take from the drawers alone.
 
 ## Sources
 
+- Own full run with the vault, 27 Dec 2026
 - Own partial run, 27 Dec 2026
 - Own screenshots of the map and map card, 25 Dec 2026
 - https://gta6bible.com/robberies/lombank-downtown/

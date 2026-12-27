@@ -20,6 +20,12 @@ const summary = Object.entries(location.entry.data.summary);
 <Base title={location.title}>
   <p class="crumb">
     <a href={href('/')}>Locations</a> / {location.section}
+    {location.entry.data.map && (
+      <>
+        {' · '}
+        <a href={href('/map/')}>Map</a>
+      </>
+    )}
   </p>
   <article>
     <h1>{location.title}</h1>

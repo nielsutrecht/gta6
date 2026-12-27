@@ -1,0 +1,216 @@
+---
+// The map (maps/leonida.svg) with one marker per location that declares a
+// `map` position. Each marker links to the location page.
+import { getLocations, href } from '../lib/locations';
+// The drawing is large, so the page loads it as a file of its own.
+import drawing from '../../maps/leonida.svg?url';
+
+const source = (
+  import.meta.glob<string>('/maps/leonida.svg', { query: '?raw', import: 'default', eager: true })
+)['/maps/leonida.svg'];
+if (!source) throw new Error('maps/leonida.svg is missing; run pnpm trace-map');
+
+const viewBox = source.match(/<svg[^>]*\bviewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
+if (!viewBox) throw new Error('maps/leonida.svg has no viewBox');
+const [x0, y0, width, height] = viewBox.slice(1).map(Number);
+
+const placed = (await getLocations())
+  .filter((location) => location.entry.data.map)
+  .map((location) => {
+    const [x, y] = location.entry.data.map!;
+    if (x < x0 || y < y0 || x > x0 + width || y > y0 + height) {
+      throw new Error(`${location.entry.id}: map position [${x}, ${y}] is outside the map`);
+    }
+    const kind =
+      location.category !== 'banks' ? 'other' : location.section === 'Big banks' ? 'big' : 'small';
+    return { ...location, x, y, kind };
+  });
+
+const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(3)}%`;
+---
+
+<figure class="area-map">
+  <div class="map-frame" style={`--ratio: ${width} / ${height}`}>
+    <div class="map-layer">
+      <img
+        class="map-drawing"
+        src={drawing}
+        width={width}
+        height={height}
+        alt="Map of Vice City and Vice Beach"
+        draggable="false"
+      />
+      {placed.map((location) => (
+        <a
+          class={`map-marker map-${location.kind}`}
+          href={href(`/${location.category}/${location.slug}/`)}
+          style={`left: ${percent(location.x - x0, width)}; top: ${percent(location.y - y0, height)}`}
+          aria-label={location.title}
+        >
+          <svg viewBox="0 0 32 34" aria-hidden="true">
+            <path class="hex" d="M9 2h14l7 7v13l-7 7H9l-7-7V9z" />
+            {location.kind === 'other' ? (
+              <circle class="glyph" cx="16" cy="15.5" r="4.5" />
+            ) : (
+              <path
+                class="glyph"
+                d="M16 5.5l7.5 4.5v1.8h-15V10zM9.5 13.5h2.2v7H9.5zM13 13.5h1.6v7H13zM17.4 13.5H19v7h-1.6zM20.3 13.5h2.2v7h-2.2zM8 22h16v2.2H8z"
+              />
+            )}
+          </svg>
+          <span class="map-tip">{location.title}</span>
+        </a>
+      ))}
+    </div>
+    <div class="map-controls" hidden>
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" data-zoom="reset" aria-label="Show the whole map">⤢</button>
+    </div>
+  </div>
+  <figcaption>Scroll or pinch to zoom, drag to move. A marker opens the location.</figcaption>
+  <ul class="map-list">
+    {placed.map((location) => (
+      <li class={`map-${location.kind}`}>
+        <a href={href(`/${location.category}/${location.slug}/`)}>{location.title}</a>
+        <span class="meta"> · {location.section}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<script>
+  import '../scripts/map-view.js';
+</script>
+
+<style is:global>
+  .area-map {
+    margin: 1rem 0 2rem;
+  }
+  .map-frame {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #3fa9d6;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .map-frame.is-dragging {
+    cursor: grabbing;
+  }
+  .map-layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    --z: 1;
+  }
+  .map-drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .map-marker {
+    position: absolute;
+    width: 30px;
+    height: 32px;
+    margin: -16px 0 0 -15px;
+    /* Markers keep their size on screen while the map zooms. */
+    transform: scale(calc(1 / var(--z)));
+    text-decoration: none;
+  }
+  .map-marker.map-small,
+  .map-marker.map-other {
+    width: 21px;
+    height: 22px;
+    margin: -11px 0 0 -10.5px;
+  }
+  .map-marker svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.45));
+  }
+  .map-marker .hex {
+    fill: #7fdd8c;
+    stroke: #10301b;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+  .map-marker.map-small .hex {
+    fill: #b9f0c0;
+  }
+  .map-marker.map-other .hex {
+    fill: #f2d5e2;
+  }
+  .map-marker .glyph {
+    fill: #10301b;
+  }
+  .map-marker:hover,
+  .map-marker:focus-visible {
+    z-index: 2;
+    outline: none;
+  }
+  .map-marker:hover .hex,
+  .map-marker:focus-visible .hex {
+    fill: #fff;
+  }
+  .map-tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    translate: -50% 0;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: #14161c;
+    color: #fff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .map-marker:hover .map-tip,
+  .map-marker:focus-visible .map-tip {
+    opacity: 1;
+  }
+  .map-controls {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .map-controls[hidden] {
+    display: none;
+  }
+  .map-controls button {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #10301b55;
+    border-radius: 6px;
+    background: #fffffff0;
+    color: #14161c;
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .area-map figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .map-list {
+    columns: 2 16rem;
+    margin-top: 1rem;
+    padding-left: 1.2rem;
+  }
+  .map-list .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

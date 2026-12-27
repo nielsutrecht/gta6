@@ -1,0 +1,32 @@
+{
+  "about": "Where maps/leonida.svg sits in the MapGenie Leonida map, so the drawing can be extended and positions converted. One map unit is one screen pixel at MapLibre zoom 13. x = (lng - lng0) * unitsPerDegree, y = (lat0 - lat) * unitsPerDegree. The capture is taken at capture.scale pixels per map unit.",
+  "lng0": -0.665,
+  "lat0": 0.76,
+  "unitsPerDegree": 11650.8444,
+  "capture": {
+    "scale": 2,
+    "zoom": 14,
+    "width": 6168,
+    "height": 4468,
+    "viewport": [
+      1084,
+      794
+    ],
+    "lefts": [
+      0,
+      1017,
+      2034,
+      3050,
+      4067,
+      5084
+    ],
+    "tops": [
+      0,
+      735,
+      1470,
+      2204,
+      2939,
+      3674
+    ]
+  }
+}

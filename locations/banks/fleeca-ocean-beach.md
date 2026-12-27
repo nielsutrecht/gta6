@@ -1,6 +1,7 @@
 ---
 title: "Fleeca, Ocean Beach"
 added: 2026-12-05
+map: [2356, 808]
 group: "Small banks"
 summary:
   Type: "Small bank (bank job)"

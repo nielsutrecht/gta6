@@ -1,6 +1,7 @@
 ---
 title: "ShoreFront, Ocean Beach"
 added: 2026-12-27
+map: [2339, 489]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"
