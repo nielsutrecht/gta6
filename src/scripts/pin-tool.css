@@ -25,7 +25,7 @@
   cursor: grabbing;
   z-index: 5;
 }
-/* A pending pin: a round sticky-note yellow dot, in both colour schemes. */
+/* A pending pin: a round sticky-note yellow dot. */
 .plan-marker.plan-pin {
   background: #ffe066;
   color: #1a1a1a;

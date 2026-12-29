@@ -26,26 +26,17 @@ const siteName = 'GTA 6 heist notes';
 </html>
 
 <style is:global>
+  /* One dark scheme, after rockstargames.com/VI. */
   :root {
-    color-scheme: light dark;
-    --bg: #fbfaf7;
-    --fg: #1d1c1a;
-    --muted: #6b6860;
-    --line: #dedbd2;
-    --accent: #b0336b;
-    --ok: #2f7d4f;
-    --warn: #a86a12;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #17161a;
-      --fg: #e9e6df;
-      --muted: #9a968c;
-      --line: #35333a;
-      --accent: #f28ab5;
-      --ok: #7fce9d;
-      --warn: #e5b565;
-    }
+    color-scheme: dark;
+    --bg: #0c0d1b;
+    --fg: #e5ddff;
+    --heading: #ffffff;
+    --muted: #ccc2f5;
+    --line: #2f2e52;
+    --accent: #ffb2c6;
+    --ok: #7fce9d;
+    --warn: #e5b565;
   }
   * {
     box-sizing: border-box;
@@ -64,10 +55,11 @@ const siteName = 'GTA 6 heist notes';
     padding: 1rem 1.25rem;
   }
   header {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 3px solid;
+    border-image: linear-gradient(90deg, #ffd687, #fc5243 50%, #9d2f6a) 1;
   }
   header a {
-    color: var(--fg);
+    color: var(--heading);
     font-weight: 700;
     text-decoration: none;
   }
@@ -76,6 +68,11 @@ const siteName = 'GTA 6 heist notes';
   }
   a {
     color: var(--accent);
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
   }
   h1 {
     font-size: 1.9rem;
@@ -124,37 +121,20 @@ const siteName = 'GTA 6 heist notes';
     color: var(--warn);
   }
   .plan {
-    --plan-lot: #d3d8cc;
-    --plan-floor: #f6f8f1;
-    --plan-wall: #5c6156;
-    --k-open: #2f7d4f;
-    --k-snapgun: #a36200;
-    --k-breakin: #66751c;
-    --k-inside: #7a5a3a;
-    --k-charge: #bf3030;
-    --k-unknown: #5d6470;
-    --k-atm: #1d63c9;
-    --k-loot: #7a45b8;
-    --k-security: #b0336b;
-    --k-info: #1f7a85;
+    --plan-lot: #17172b;
+    --plan-floor: #2f2e52;
+    --plan-wall: #a59fd0;
+    --k-open: #3d9a66;
+    --k-snapgun: #c98a1c;
+    --k-breakin: #94a83a;
+    --k-inside: #b08a60;
+    --k-charge: #e05555;
+    --k-unknown: #808894;
+    --k-atm: #3f86ee;
+    --k-loot: #9a68d8;
+    --k-security: #d4558c;
+    --k-info: #2f9aa6;
     margin: 1.5rem 0;
-  }
-  @media (prefers-color-scheme: dark) {
-    .plan {
-      --plan-lot: #2a2e2d;
-      --plan-floor: #4a504d;
-      --plan-wall: #a9b2ac;
-      --k-open: #3d9a66;
-      --k-snapgun: #c98a1c;
-      --k-breakin: #94a83a;
-      --k-inside: #b08a60;
-      --k-charge: #e05555;
-      --k-unknown: #808894;
-      --k-atm: #3f86ee;
-      --k-loot: #9a68d8;
-      --k-security: #d4558c;
-      --k-info: #2f9aa6;
-    }
   }
   .plan-frame {
     position: relative;
@@ -284,6 +264,10 @@ const siteName = 'GTA 6 heist notes';
   .loc-list th {
     color: var(--muted);
     font-weight: 400;
+  }
+  /* Every row is a link, so the colour says enough until one is pointed at. */
+  .loc-list a:not(:hover, :focus-visible) {
+    text-decoration: none;
   }
   .loc-list th:first-child {
     width: 40%;
