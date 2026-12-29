@@ -2,7 +2,6 @@
 
 ## Purpose
 How the site is built and published to GitHub Pages from GitHub Actions.
-
 ## Requirements
 ### Requirement: A push to main publishes the site
 The repository SHALL have a GitHub Actions workflow that, on every push to `main`, builds the site from the repository contents and deploys it to GitHub Pages at `https://nielsutrecht.github.io/gta6/`. No build output SHALL be committed to the repository.
@@ -42,4 +41,15 @@ The workflow SHALL declare read-only access to repository contents, plus only th
 #### Scenario: Permissions declared
 - **WHEN** the workflow file is read
 - **THEN** its permissions are `contents: read`, `pages: write` and `id-token: write`, and no other write permission is granted
+
+### Requirement: Map tiles are fetched during deployment
+The workflow SHALL fetch the map tiles from the commit of `rolux/gtadb.org` that is pinned in this repository before it builds the site. When the fetch fails or gives an incomplete set, the workflow SHALL fail and SHALL NOT deploy.
+
+#### Scenario: Upstream changes
+- **WHEN** gtadb.org publishes new tiles and the site is redeployed without a change to the pinned commit
+- **THEN** the deployed tiles are the same as before
+
+#### Scenario: Upstream unavailable
+- **WHEN** the pinned commit cannot be fetched
+- **THEN** the workflow run is marked failed, and the live site still serves the previous version
 

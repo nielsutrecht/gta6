@@ -32,4 +32,4 @@
 - [x] 5.4 Check wheel, pinch, drag, buttons, keyboard focus and marker titles, at desktop width and at 375 px
 - [x] 5.5 Check the page with scripting disabled
 - [x] 5.6 Check that markers and their titles stand out on the dark map, whole and zoomed in
-- [ ] 5.7 After the first deploy, check the live map and the duration of the workflow
+- [x] 5.7 After the first deploy, check the live map and the duration of the workflow
