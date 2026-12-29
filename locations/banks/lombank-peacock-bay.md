@@ -1,7 +1,7 @@
 ---
 title: "Lombank, Peacock Bay"
 added: 2026-12-05
-map: [797, 1963]
+map: [-1318, -1800]
 group: "Small banks"
 summary:
   Type: "Small bank (bank job)"

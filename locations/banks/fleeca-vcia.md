@@ -1,7 +1,7 @@
 ---
 title: "Fleeca, VCIA"
 added: 2026-12-27
-map: [591, 1305]
+map: [-1730, -484]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"

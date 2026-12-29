@@ -1,50 +1,60 @@
 ---
-// The map (maps/leonida.svg) with one marker per location that declares a
-// `map` position. Each marker links to the location page.
+// The map of Leonida with one marker per location that declares a `map`
+// position. Each marker links to the location page. The page holds the coarse
+// tiles, so the map also works without scripting; map-view.js adds finer ones.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { getLocations, href } from '../lib/locations';
-// The drawing is large, so the page loads it as a file of its own.
-import drawing from '../../maps/leonida.svg?url';
+import { COMMIT, HEIGHT, LEVELS, WIDTH, tileCorner, tilePath, tileSpan, toMap } from '../lib/map-tiles.mjs';
 
-const source = (
-  import.meta.glob<string>('/maps/leonida.svg', { query: '?raw', import: 'default', eager: true })
-)['/maps/leonida.svg'];
-if (!source) throw new Error('maps/leonida.svg is missing; run pnpm trace-map');
+const fetched = join(process.cwd(), 'public', 'map-tiles', 'commit.txt');
+if (!existsSync(fetched) || readFileSync(fetched, 'utf8').trim() !== COMMIT) {
+  throw new Error('The map tiles are missing or out of date; run pnpm fetch-map-tiles');
+}
 
-const viewBox = source.match(/<svg[^>]*\bviewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
-if (!viewBox) throw new Error('maps/leonida.svg has no viewBox');
-const [x0, y0, width, height] = viewBox.slice(1).map(Number);
+const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(4)}%`;
+
+const BASE_LEVEL = 1;
+const { x0, x1, y0, y1 } = LEVELS[BASE_LEVEL];
+const span = tileSpan(BASE_LEVEL);
+const baseTiles = [];
+for (let y = y0; y <= y1; y++) {
+  for (let x = x0; x <= x1; x++) {
+    const [left, top] = tileCorner(BASE_LEVEL, x, y);
+    baseTiles.push({
+      src: href(`/map-tiles/${tilePath(BASE_LEVEL, x, y)}`),
+      style: `left: ${percent(left, WIDTH)}; top: ${percent(top, HEIGHT)}; width: ${percent(span, WIDTH)}; height: ${percent(span, HEIGHT)}`,
+    });
+  }
+}
 
 const placed = (await getLocations())
   .filter((location) => location.entry.data.map)
   .map((location) => {
-    const [x, y] = location.entry.data.map!;
-    if (x < x0 || y < y0 || x > x0 + width || y > y0 + height) {
-      throw new Error(`${location.entry.id}: map position [${x}, ${y}] is outside the map`);
+    const [gx, gy] = location.entry.data.map!;
+    const [x, y] = toMap(gx, gy);
+    if (x < 0 || y < 0 || x > WIDTH || y > HEIGHT) {
+      throw new Error(`${location.entry.id}: map position [${gx}, ${gy}] is outside the map`);
     }
     const kind =
       location.category !== 'banks' ? 'other' : location.section === 'Big banks' ? 'big' : 'small';
     return { ...location, x, y, kind };
   });
-
-const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(3)}%`;
 ---
 
 <figure class="area-map">
-  <div class="map-frame" style={`--ratio: ${width} / ${height}`}>
+  <div class="map-frame" style={`--ratio: ${WIDTH / HEIGHT}`} data-tiles={href('/map-tiles')}>
+    <div class="map-tiles" role="img" aria-label="Map of Leonida">
+      <div class="map-base">
+        {baseTiles.map((tile) => <img src={tile.src} style={tile.style} alt="" draggable="false" />)}
+      </div>
+    </div>
     <div class="map-layer">
-      <img
-        class="map-drawing"
-        src={drawing}
-        width={width}
-        height={height}
-        alt="Map of Vice City and Vice Beach"
-        draggable="false"
-      />
       {placed.map((location) => (
         <a
           class={`map-marker map-${location.kind}`}
           href={href(`/${location.category}/${location.slug}/`)}
-          style={`left: ${percent(location.x - x0, width)}; top: ${percent(location.y - y0, height)}`}
+          style={`left: ${percent(location.x, WIDTH)}; top: ${percent(location.y, HEIGHT)}`}
           aria-label={location.title}
         >
           <svg viewBox="0 0 32 34" aria-hidden="true">
@@ -68,7 +78,12 @@ const percent = (value: number, total: number) => `${((value / total) * 100).toF
       <button type="button" data-zoom="reset" aria-label="Show the whole map">⤢</button>
     </div>
   </div>
-  <figcaption>Scroll or pinch to zoom, drag to move. A marker opens the location.</figcaption>
+  <figcaption>
+    Scroll or pinch to zoom, drag to move. A marker opens the location.
+    <br />
+    <a href="https://map.gtadb.org">GTA VI Map Tiles</a>{' '}
+    (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), colours darkened.
+  </figcaption>
   <ul class="map-list">
     {placed.map((location) => (
       <li class={`map-${location.kind}`}>
@@ -90,10 +105,14 @@ const percent = (value: number, total: number) => `${((value / total) * 100).toF
   .map-frame {
     position: relative;
     aspect-ratio: var(--ratio);
+    /* The map is taller than wide: keep all of it within the window. */
+    max-width: calc(85vh * var(--ratio));
+    margin-inline: auto;
     overflow: hidden;
-    border: 1px solid var(--line);
+    /* Not a border: positions on the map are relative to the whole frame. */
+    box-shadow: 0 0 0 1px var(--line);
     border-radius: 8px;
-    background: #3fa9d6;
+    background: #256488;
     touch-action: none;
     cursor: grab;
     user-select: none;
@@ -101,17 +120,35 @@ const percent = (value: number, total: number) => `${((value / total) * 100).toF
   .map-frame.is-dragging {
     cursor: grabbing;
   }
+  .map-tiles,
+  .map-base,
   .map-layer {
     position: absolute;
     inset: 0;
+  }
+  /* The tiles are the game's day map. */
+  .map-tiles {
+    overflow: hidden;
+    filter: brightness(0.76) contrast(1.16) saturate(0.86) hue-rotate(8deg);
+    pointer-events: none;
+  }
+  .map-base,
+  .map-level,
+  .map-layer {
     transform-origin: 0 0;
+  }
+  .map-layer {
     --z: 1;
   }
-  .map-drawing {
+  .map-level {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .map-tiles img {
+    position: absolute;
     display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+    max-width: none;
   }
   .map-marker {
     position: absolute;

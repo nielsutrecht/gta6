@@ -35,7 +35,8 @@ const locations = defineCollection({
     // Splits a category on the index, e.g. "Big banks" within banks.
     // Notes without one are listed under the category label.
     group: z.string().min(1).optional(),
-    // Where the location is on the map (maps/leonida.svg), in map units.
+    // Where the location is on the map, in game coordinates: [gx, gy] in
+    // metres, gx to the east and gy to the north.
     // Notes without one are not shown on the map.
     map: z.tuple([z.number(), z.number()]).optional(),
     // Ordered label -> text pairs, rendered as the summary table.

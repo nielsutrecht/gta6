@@ -1,29 +1,140 @@
-// Zoom and pan for the map. Without this script the map is shown whole and
-// the marker links still work.
+// Zoom and pan for the map, and the finer tiles for the part in view. Without
+// this script the map is shown whole and the marker links still work.
 
-const MAX_ZOOM = 10;
+import {
+  LEVELS,
+  MAX_LEVEL,
+  TILE_SIZE,
+  WIDTH,
+  metresPerPixel,
+  tileCorner,
+  tilePath,
+  tileSpan,
+} from '../lib/map-tiles.mjs';
+
+/** The finest the map is shown, in screen pixels per metre. */
+const MAX_SCALE = 2;
+/** The page itself holds the tiles of this level. */
+const BASE_LEVEL = 1;
 const SLOP = 4;
+
+/** Shows the tiles in view, at the level that suits the zoom. */
+function tileView(frame) {
+  const container = frame.querySelector('.map-tiles');
+  const base = frame.querySelector('.map-base');
+  /** Level number -> { element, tiles }, with tiles as "x,y" -> image. */
+  const levels = new Map();
+  let view;
+  let timer;
+
+  const position = (z) => {
+    const scale = view.scale * metresPerPixel(z);
+    levels.get(z).element.style.transform = `translate(${view.tx}px, ${view.ty}px) scale(${scale})`;
+  };
+
+  /** Drop the other levels once every tile of this one has arrived. */
+  const settle = (z) => {
+    if (z !== view.level) return;
+    if (z > BASE_LEVEL && [...levels.get(z).tiles.values()].some((image) => !image.complete)) return;
+    for (const [other, { element }] of levels) {
+      if (other === z) continue;
+      element.remove();
+      levels.delete(other);
+    }
+  };
+
+  const load = () => {
+    timer = undefined;
+    const z = view.level;
+    if (z <= BASE_LEVEL) return settle(z);
+    if (!levels.has(z)) {
+      const element = document.createElement('div');
+      element.className = 'map-level';
+      container.append(element);
+      levels.set(z, { element, tiles: new Map() });
+      position(z);
+    }
+    const { element, tiles } = levels.get(z);
+
+    // The tiles in view and one around them, as far as they exist.
+    const span = tileSpan(z);
+    const [left, top] = tileCorner(z, 0, 0);
+    const { x0, x1, y0, y1 } = LEVELS[z];
+    const column = (px) => Math.floor(((px - view.tx) / view.scale - left) / span);
+    const row = (px) => Math.floor(((px - view.ty) / view.scale - top) / span);
+    const fromX = Math.max(x0, column(0) - 1);
+    const toX = Math.min(x1, column(view.width) + 1);
+    const fromY = Math.max(y0, row(0) - 1);
+    const toY = Math.min(y1, row(view.height) + 1);
+
+    for (const [key, image] of tiles) {
+      const [x, y] = key.split(',').map(Number);
+      if (x >= fromX && x <= toX && y >= fromY && y <= toY) continue;
+      image.remove();
+      tiles.delete(key);
+    }
+    for (let y = fromY; y <= toY; y++) {
+      for (let x = fromX; x <= toX; x++) {
+        const key = `${x},${y}`;
+        if (tiles.has(key)) continue;
+        const image = new Image(TILE_SIZE, TILE_SIZE);
+        const [cornerX, cornerY] = tileCorner(z, x, y);
+        image.alt = '';
+        image.style.left = `${cornerX / metresPerPixel(z)}px`;
+        image.style.top = `${cornerY / metresPerPixel(z)}px`;
+        image.onload = () => settle(z);
+        image.onerror = () => {
+          // The coarse tile below stays visible.
+          image.remove();
+          settle(z);
+        };
+        image.src = `${frame.dataset.tiles}/${tilePath(z, x, y)}`;
+        tiles.set(key, image);
+        element.append(image);
+      }
+    }
+    settle(z);
+  };
+
+  return ({ zoom, tx, ty, width, height }) => {
+    const scale = (width * zoom) / WIDTH;
+    // The first level with a tile pixel for every pixel of the screen.
+    const wanted = Math.ceil(Math.log2(scale * devicePixelRatio * metresPerPixel(0)));
+    const level = Math.min(MAX_LEVEL, Math.max(0, wanted));
+    view = { scale, tx, ty, width, height, level };
+    base.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
+    for (const z of levels.keys()) position(z);
+    timer ??= setTimeout(load, 100);
+  };
+}
 
 for (const frame of document.querySelectorAll('.map-frame')) {
   const layer = frame.querySelector('.map-layer');
   const controls = frame.querySelector('.map-controls');
+  const showTiles = tileView(frame);
   let zoom = 1;
   let tx = 0;
   let ty = 0;
 
+  const clampZoom = (value) => {
+    const max = (MAX_SCALE * WIDTH) / frame.getBoundingClientRect().width;
+    return Math.min(max, Math.max(1, value));
+  };
+
   const apply = () => {
     const { width, height } = frame.getBoundingClientRect();
-    zoom = Math.min(MAX_ZOOM, Math.max(1, zoom));
+    zoom = clampZoom(zoom);
     // The map always covers the frame.
     tx = Math.min(0, Math.max(width * (1 - zoom), tx));
     ty = Math.min(0, Math.max(height * (1 - zoom), ty));
     layer.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
     layer.style.setProperty('--z', zoom);
+    showTiles({ zoom, tx, ty, width, height });
   };
 
   /** Zoom by a factor, keeping the point (px, py) of the frame in place. */
   const zoomAt = (factor, px, py) => {
-    const next = Math.min(MAX_ZOOM, Math.max(1, zoom * factor));
+    const next = clampZoom(zoom * factor);
     tx = px - ((px - tx) * next) / zoom;
     ty = py - ((py - ty) * next) / zoom;
     zoom = next;
@@ -118,8 +229,9 @@ for (const frame of document.querySelectorAll('.map-frame')) {
       zoom = 1;
       tx = ty = 0;
       apply();
-    } else zoomAt(action === 'in' ? 1.6 : 1 / 1.6, width / 2, height / 2);
+    } else zoomAt(action === 'in' ? 2 : 1 / 2, width / 2, height / 2);
   });
 
   window.addEventListener('resize', apply);
+  apply();
 }

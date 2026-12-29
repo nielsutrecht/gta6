@@ -15,3 +15,6 @@ maps/img/
 
 # Pending pins on the map. Processed into the notes, then removed.
 maps/*.pins.json
+
+# Map tiles are fetched with pnpm fetch-map-tiles and never committed.
+public/map-tiles/

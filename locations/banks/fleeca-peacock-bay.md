@@ -1,7 +1,7 @@
 ---
 title: "Fleeca, Peacock Bay"
 added: 2026-12-27
-map: [823, 1910]
+map: [-1266, -1694]
 group: "Small banks"
 summary:
   Type: "Bank job. The map card calls it a large bank"

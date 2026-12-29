@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "trace": "node scripts/trace-floorplan.mjs",
-    "trace-map": "node scripts/trace-map.mjs"
+    "fetch-map-tiles": "node scripts/fetch-map-tiles.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

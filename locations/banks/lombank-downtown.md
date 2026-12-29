@@ -1,7 +1,7 @@
 ---
 title: "Lombank, Downtown"
 added: 2026-12-25
-map: [1163, 1218]
+map: [-586, -310]
 group: "Big banks"
 summary:
   Type: "Large bank (big bank job)"

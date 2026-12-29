@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
+      - name: Fetch the map tiles
+        run: node scripts/fetch-map-tiles.mjs
       - name: Install, build and upload the site
         uses: withastro/action@v6
         with:
