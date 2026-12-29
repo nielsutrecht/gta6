@@ -16,7 +16,7 @@ Legend: **(verified)** means seen in our own run or screenshots. **(reported)** 
 ## Location
 
 - From Kalaga Reservoir, follow Forest Mill Road east, then turn west at a junction. **(reported)**
-- The video says a mile north of Mount Hailes Club. On its map the spot is to the northwest. **(reported)**
+- About a mile north or northwest of Mount Hailes Club. **(reported)**
 - [Marker for the Serena card, grid square C6](https://gta6.x2z.uk/#m-card-nine1nine-serena-bronze). The cabin is close by. **(reported)**
 
 ## Cabin
@@ -42,7 +42,6 @@ Legend: **(verified)** means seen in our own run or screenshots. **(reported)** 
 
 ## Sources
 
-- TikTok video by @nahvwz
 - https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/
 - https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/
 - https://gta6.x2z.uk/collectible-cards/

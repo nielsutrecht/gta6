@@ -51,11 +51,10 @@ Legend: **(verified)** means seen in our own run or screenshots. **(reported)** 
 
 ## Nearby
 
-The abandoned cabin and red barn at Kalaga Reservoir are the second stop in the same video.
+The abandoned cabin and red barn at Kalaga Reservoir are about a mile to the north or northwest. **(reported)**
 
 ## Sources
 
-- TikTok video by @nahvwz
 - https://gamerant.com/gta-6-mount-hailes-golf-club-safe-code-key-valuables-location/
 - https://gtaplaybook.com/gta6/answers/safe-codes/
 - https://www.gta6activities.com/activities/golf
