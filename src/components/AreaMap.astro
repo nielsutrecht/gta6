@@ -104,10 +104,14 @@ const placed = (await getLocations())
   }
   .map-frame {
     position: relative;
+    /* Wider than the text, up to the window. On a phone the frame has the shape
+       of the map; on a wide window it is cut to the window's height. */
+    width: min(100vw - 2.5rem, 75rem);
+    margin-left: 50%;
+    translate: -50% 0;
     aspect-ratio: var(--ratio);
-    /* The map is taller than wide: keep all of it within the window. */
-    max-width: calc(85vh * var(--ratio));
-    margin-inline: auto;
+    max-height: 80vh;
+    container-type: size;
     overflow: hidden;
     /* Not a border: positions on the map are relative to the whole frame. */
     box-shadow: 0 0 0 1px var(--line);
@@ -126,21 +130,22 @@ const placed = (await getLocations())
     position: absolute;
     inset: 0;
   }
-  /* The tiles are the game's day map. */
+  /* The whole map, as large as fits, in the middle of the frame. */
+  .map-base,
+  .map-layer {
+    width: min(100cqw, 100cqh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    margin: auto;
+  }
+  /* The tiles are the game's day map. The background continues its sea. */
   .map-tiles {
+    background: rgb(47 144 176);
     overflow: hidden;
     filter: brightness(0.76) contrast(1.16) saturate(0.86) hue-rotate(8deg);
     pointer-events: none;
   }
-  .map-base,
-  .map-level,
-  .map-layer {
-    transform-origin: 0 0;
-  }
-  .map-layer {
-    --z: 1;
-  }
   .map-level {
+    transform-origin: 0 0;
     position: absolute;
     left: 0;
     top: 0;
@@ -155,8 +160,6 @@ const placed = (await getLocations())
     width: 30px;
     height: 32px;
     margin: -16px 0 0 -15px;
-    /* Markers keep their size on screen while the map zooms. */
-    transform: scale(calc(1 / var(--z)));
     text-decoration: none;
   }
   .map-marker.map-small,

@@ -2,6 +2,7 @@
 // this script the map is shown whole and the marker links still work.
 
 import {
+  HEIGHT,
   LEVELS,
   MAX_LEVEL,
   TILE_SIZE,
@@ -21,7 +22,6 @@ const SLOP = 4;
 /** Shows the tiles in view, at the level that suits the zoom. */
 function tileView(frame) {
   const container = frame.querySelector('.map-tiles');
-  const base = frame.querySelector('.map-base');
   /** Level number -> { element, tiles }, with tiles as "x,y" -> image. */
   const levels = new Map();
   let view;
@@ -96,13 +96,11 @@ function tileView(frame) {
     settle(z);
   };
 
-  return ({ zoom, tx, ty, width, height }) => {
-    const scale = (width * zoom) / WIDTH;
+  return ({ scale, tx, ty, width, height }) => {
     // The first level with a tile pixel for every pixel of the screen.
     const wanted = Math.ceil(Math.log2(scale * devicePixelRatio * metresPerPixel(0)));
     const level = Math.min(MAX_LEVEL, Math.max(0, wanted));
     view = { scale, tx, ty, width, height, level };
-    base.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
     for (const z of levels.keys()) position(z);
     timer ??= setTimeout(load, 100);
   };
@@ -110,26 +108,38 @@ function tileView(frame) {
 
 for (const frame of document.querySelectorAll('.map-frame')) {
   const layer = frame.querySelector('.map-layer');
+  const base = frame.querySelector('.map-base');
   const controls = frame.querySelector('.map-controls');
   const showTiles = tileView(frame);
   let zoom = 1;
   let tx = 0;
   let ty = 0;
 
-  const clampZoom = (value) => {
-    const max = (MAX_SCALE * WIDTH) / frame.getBoundingClientRect().width;
-    return Math.min(max, Math.max(1, value));
+  /** Pixels per metre at zoom 1, where the whole map just fits the frame. */
+  const fit = () => {
+    const { width, height } = frame.getBoundingClientRect();
+    return Math.min(width / WIDTH, height / HEIGHT);
   };
+  const clampZoom = (value) => Math.min(MAX_SCALE / fit(), Math.max(1, value));
+
+  /** Keep the map over the whole frame, or centred where it is smaller. */
+  const clampOffset = (offset, size, frameSize) =>
+    size <= frameSize ? (frameSize - size) / 2 : Math.min(0, Math.max(frameSize - size, offset));
 
   const apply = () => {
     const { width, height } = frame.getBoundingClientRect();
     zoom = clampZoom(zoom);
-    // The map always covers the frame.
-    tx = Math.min(0, Math.max(width * (1 - zoom), tx));
-    ty = Math.min(0, Math.max(height * (1 - zoom), ty));
-    layer.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
-    layer.style.setProperty('--z', zoom);
-    showTiles({ zoom, tx, ty, width, height });
+    const scale = fit() * zoom;
+    tx = clampOffset(tx, WIDTH * scale, width);
+    ty = clampOffset(ty, HEIGHT * scale, height);
+    // Resized, not scaled: browsers round positions to whole pixels before
+    // scaling, which would put markers metres away from their building.
+    for (const element of [base, layer]) {
+      element.style.margin = '0';
+      element.style.width = `${WIDTH * scale}px`;
+      element.style.transform = `translate(${tx}px, ${ty}px)`;
+    }
+    showTiles({ scale, tx, ty, width, height });
   };
 
   /** Zoom by a factor, keeping the point (px, py) of the frame in place. */
